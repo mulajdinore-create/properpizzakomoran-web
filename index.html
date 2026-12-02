@@ -481,7 +481,7 @@ function locate(){
 function total(){return st.order.reduce(function(a,k){var it=st.cart[k];return a+(it?unit(it)*it.qty:0)},0)}
 function updLink(){var a=$('send').querySelector('a');if(a)a.href=waLink(total())}
 function trAll(){tr($('combos'));tr($('featured'));tr($('menyja'));tr($('cart'))}
-var DIMG={'Coca Cola 0.33L':'coca-cola-033','Coca Cola Zero 0.33L':'coca-cola-zero','Coca Cola 1.25L':'coca-cola-125','Fanta 0.33L':'fanta','Fanta Exotic 0.33L':'fanta-exotic','Schweppes 0.33L':'schweppes','Tonic 0.33L':'tonic','Ice Tea 0.33L':'ice-tea','Sprite 0.33L':'sprite','Ujë natyral 0.25L':'uje-025','Golden Eagle':'golden-eagle','Red Bull':'red-bull'};
+var DIMG={'Coca Cola 0.33L':'coca-cola-033','Coca Cola Zero 0.33L':'coca-cola-zero','Coca Cola 1.25L':'coca-cola-125','Fanta 0.33L':'fanta','Fanta Exotic 0.33L':'fanta-exotic','Schweppes 0.33L':'schweppes','Tonic 0.33L':'tonic','Ice Tea 0.33L':'ice-tea','Sprite 0.33L':'sprite','Ujë natyral 0.25L':'uje-natyral-025','Ujë mineral 0.25L':'uje-mineral-025','Golden Eagle':'golden-eagle','Red Bull':'red-bull'};
 var UP_DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola 1.25L','2.00'],['Fanta 0.33L','1.50'],['Sprite 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Ujë natyral 0.25L','1.00']];
 var UP_SIDES=[['Pomfrit','2.50'],['Keqap Remia','0.15'],['Majonez Remia','0.15'],['Sos Loca','1.00'],['Sos Macho','1.00']];
 var upsDone=false,upsNext=null;
