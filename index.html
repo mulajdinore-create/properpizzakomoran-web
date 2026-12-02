@@ -363,7 +363,7 @@ var PIZZAS=[
 ['Vegjetariane','Sos, djathë, domate, speca, misër','vegetariane',['3.00','5.50','8.50','16.00']],
 ['Nutella','Nutella, dredhëza, banane','nutella',['3.50','7.50','10.50','19.00']]];
 var SAND=[['Sandwich Proper','Proshutë, suxhuk, djathë','sandwich','2.50'],['Sandwich Proshutë','Proshutë, djathë','proshute','2.80'],['Sandwich Peperoni','Suxhuk, djathë','sugjuk','2.80'],['Sandwich Tuna','Tuna, djathë','tuna-s','3.00']];
-var DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola Zero 0.33L','1.50'],['Coca Cola 1.25L','1.80'],['Fanta 0.33L','1.50'],['Fanta Exotic 0.33L','1.50'],['Sprite 0.33L','1.50'],['Schweppes 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Tonic 0.33L','1.50'],['Laqin 0.25L','1.00'],['Ujë natyral 0.25L','1.00'],['Ujë natyral 1L','2.00'],['Ujë mineral 0.25L','1.00'],['Ujë mineral 1L','2.00'],['Golden Eagle','1.50'],['Red Bull','3.00'],['Lëngje të ndryshme','1.50']];
+var DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola Zero 0.33L','1.50'],['Coca Cola 1.25L','2.00'],['Fanta 0.33L','1.50'],['Fanta Exotic 0.33L','1.50'],['Sprite 0.33L','1.50'],['Schweppes 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Tonic 0.33L','1.50'],['Laqin 0.25L','1.00'],['Ujë natyral 0.25L','1.00'],['Ujë natyral 1L','2.00'],['Ujë mineral 0.25L','1.00'],['Ujë mineral 1L','2.00'],['Golden Eagle','1.50'],['Red Bull','3.00'],['Lëngje të ndryshme','1.50']];
 var HOT=[['Espresso','1.00'],['Double Espresso','2.00'],['Makiato e vogël','1.00'],['Makiato e madhe','1.30'],['Pa plum','1.20'],['Ness Classic','1.30'],['Ness Vanille','1.30'],['Bambi','0.80'],['Cappuccino','1.30'],['Amerikane','1.20'],['Çaj','1.00'],['Çaj i zi','0.70'],['Çokollatë e nxehtë','1.30']];
 var EXTRAS=[['kikirika','Kikirika',0.5],['keqap','Keqap Remia',0.15],['majonez','Majonez Remia',0.15],['miser','Misër',0.5],['pomfrit','Pomfrit',2.5],['sos','Sos',1.0],['sosloca','Sos Loca',1.0],['sosmacho','Sos Macho',1.0],['ullinj','Ullinj',0.5],['veze','Vezë',1.0]];
 var COMBOS=[['Kombo Solo','Pica Proper 30 cm + Coca Cola 0.33L','proper','6.50','7.00'],['Kombo Familja','Pica Proper 60 cm + Coca Cola 1.25L','macho','18.00','18.80'],['Kombo Sandwich','Sandwich Proper + Ice Tea 0.33L','sandwich','3.50','4.00']];
@@ -469,7 +469,7 @@ function locate(){
 function total(){return st.order.reduce(function(a,k){var it=st.cart[k];return a+(it?unit(it)*it.qty:0)},0)}
 function updLink(){var a=$('send').querySelector('a');if(a)a.href=waLink(total())}
 function trAll(){tr($('combos'));tr($('featured'));tr($('menyja'));tr($('cart'))}
-var UP_DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola 1.25L','1.80'],['Fanta 0.33L','1.50'],['Sprite 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Ujë natyral 0.25L','1.00']];
+var UP_DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola 1.25L','2.00'],['Fanta 0.33L','1.50'],['Sprite 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Ujë natyral 0.25L','1.00']];
 var UP_SIDES=[['Pomfrit','2.50'],['Keqap Remia','0.15'],['Majonez Remia','0.15'],['Sos Loca','1.00'],['Sos Macho','1.00']];
 var upsDone=false,upsNext=null;
 function upItem(x,kind){var k=x[0]+'|',it=st.cart[k],q=it?it.qty:0;return '<button type="button" class="upi'+(q?' in':'')+'" data-up="'+esc(x[0])+'" data-upp="'+x[1]+'" data-upk="'+kind+'"><span>'+esc(x[0])+'<small>'+x[1]+'€</small></span><span class="pl">'+(q?'✓ '+q:'+')+'</span></button>'}
