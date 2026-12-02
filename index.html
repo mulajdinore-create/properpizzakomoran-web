@@ -117,11 +117,17 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 }
 #ups{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;padding:12px}
 #ups.show{display:flex}
+#jsh{position:fixed;inset:0;z-index:81;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:12px}#jsh.show{display:flex}
 .upbox{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--text);color:var(--bg);border-radius:22px;padding:22px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:up .25s ease both}
 .upgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 16px}
 .upi{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:8px 10px 8px 14px;border-radius:14px;border:1px solid #DDDDD6;background:#fff;font:600 15px Inter,sans-serif;color:var(--bg);cursor:pointer;text-align:left}
 .upi small{display:block;font-weight:500;color:#5B616C;font-size:13px}
 .upi .pl{flex:none;min-width:36px;height:36px;border-radius:10px;background:var(--orange);color:#160E05;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;padding:0 8px}
+.jrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin:14px -4px 4px;-webkit-overflow-scrolling:touch}
+.jc{flex:0 0 46%;max-width:180px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:16px;border:2px solid #DDDDD6;background:#fff;font:700 15px Inter,sans-serif;color:var(--bg);cursor:pointer;text-align:center}
+.jc img{width:100%;aspect-ratio:1;object-fit:contain;pointer-events:none}
+.jc .pl{min-width:40px;height:36px;border-radius:10px;background:var(--orange);color:#160E05;display:flex;align-items:center;justify-content:center;font-weight:800;padding:0 10px}
+.jc.in{border-color:var(--green);background:#EAF8EF}.jc.in .pl{background:var(--green);color:#fff}
 .upi.in{border-color:var(--green);background:#EAF8EF}.upi.in .pl{background:var(--green);color:#fff}
 .uph{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5B616C;margin-top:6px}
 @media (min-width:700px){#ups{align-items:center}}
@@ -276,6 +282,11 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 <button type="button" class="btn btn-o" id="upsGo" style="width:100%">Vazhdo te lokacioni →</button>
 <button type="button" id="upsNo" style="width:100%;margin-top:6px;min-height:44px;background:none;border:none;font:600 15px Inter,sans-serif;color:#5B616C;cursor:pointer">Jo, faleminderit</button>
 </div></div>
+<div id="jsh" class="ups2" role="dialog" aria-modal="true" aria-labelledby="jshT"><div class="upbox">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="disp" id="jshT" style="font-size:34px">Zgjidh lëngun</div><div style="font-size:15px;color:#5B616C;margin-top:4px">Lëng Natural 100% · 1.50€ · rrëshqit anash →</div></div><button type="button" class="q" id="jshX" aria-label="Mbyll">✕</button></div>
+<div class="jrow" id="jrow"></div>
+<button type="button" class="btn btn-o" id="jshGo" style="width:100%">Gati ✓</button>
+</div></div>
 <div id="cart" aria-live="polite"><div class="cbox" id="cbox">
 <div class="cpanel">
 <div style="font-weight:800;font-size:18px;padding-bottom:4px">Porosia jote</div>
@@ -320,7 +331,7 @@ var DICT={
 'Sos domatesh, djathë, suxhuk, sos loca':'Tomato sauce, cheese, sujuk, loca sauce','Sos domatesh, djathë, suxhuk, sos BBQ':'Tomato sauce, cheese, sujuk, BBQ sauce',
 'Sos, djathë, kërpudha':'Sauce, cheese, mushrooms','Sos, djathë, domate, speca, misër':'Sauce, cheese, tomato, peppers, corn','Nutella, dredhëza, banane':'Nutella, strawberries, banana',
 'Vegjetariane':'Vegetarian','Përshutë':'Ham','Proshutë, suxhuk, djathë':'Ham, sujuk, cheese','Proshutë, djathë':'Ham, cheese','Suxhuk, djathë':'Sujuk, cheese','Tuna, djathë':'Tuna, cheese',
-'Ujë natyral 0.25L':'Still water 0.25L','Ujë natyral 1L':'Still water 1L','Ujë mineral 0.25L':'Sparkling water 0.25L','Ujë mineral 1L':'Sparkling water 1L','Lëngje të ndryshme':'Assorted juices','Laqin 0.25L':'Lacin sparkling mineral water 0.25L',
+'Ujë natyral 0.25L':'Still water 0.25L','Ujë natyral 1L':'Still water 1L','Ujë mineral 0.25L':'Sparkling water 0.25L','Ujë mineral 1L':'Sparkling water 1L','Lëngje të ndryshme':'Assorted juices','Rrush':'Grape','Lëng Natural – Rrush':'Natural juice – Grape','Mollë':'Apple','Lëng Natural – Mollë':'Natural juice – Apple','Pjeshkë & mollë':'Peach & apple','Lëng Natural – Pjeshkë & mollë':'Natural juice – Peach & apple','Karotë, mollë & portokall':'Carrot, apple & orange','Lëng Natural – Karotë, mollë & portokall':'Natural juice – Carrot, apple & orange','Vishnje':'Sour cherry','Lëng Natural – Vishnje':'Natural juice – Sour cherry','Luleshtrydhe & mollë':'Strawberry & apple','Lëng Natural – Luleshtrydhe & mollë':'Natural juice – Strawberry & apple','Portokall':'Orange','Lëng Natural – Portokall':'Natural juice – Orange','Multivitaminë':'Multivitamin','Lëng Natural – Multivitaminë':'Natural juice – Multivitamin','Boronicë & mollë':'Blueberry & apple','Lëng Natural – Boronicë & mollë':'Natural juice – Blueberry & apple','Zgjidh lëngun':'Choose your juice','Lëng Natural 100% · 1.50€ · rrëshqit anash →':'Natural 100% juice · 1.50€ · swipe sideways →','Gati ✓':'Done ✓','Laqin 0.25L':'Lacin sparkling mineral water 0.25L',
 'Makiato e vogël':'Small macchiato','Makiato e madhe':'Large macchiato','Pa plum':'Coffee without foam','Amerikane':'Americano','Çaj':'Tea','Çaj i zi':'Black tea','Çokollatë e nxehtë':'Hot chocolate',
 'Espresso, makiato, cappuccino':'Espresso, macchiato, cappuccino','Çdo ditë nga ora 07:00 · espresso nga 1.00€':'Every day from 07:00 · espresso from 1.00€',
 'Galeria':'Gallery','Momente nga Proper':'Moments at Proper','Pica për shoqërinë':'Pizza for friends','60 cm · për 4 persona':'60 cm · for 4 people','Dërgesë deri në 24:00':'Delivery until 24:00','Gati për ty':'Ready for you',
@@ -425,7 +436,7 @@ function renderMenu_(){
   } else if(st.cat==='pije'){
     h='<div class="dgrid">'+DRINKS.map(function(d,i){var key=d[0]+'|',ok=st.added===key,im=DIMG[d[0]];
       return '<div class="dcard">'+(im?'<img src="'+I+'pije/'+im+'.webp?v=3" alt="'+esc(d[0])+'" loading="lazy">':'<div class="dph" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9CA2AE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 4H9z"/><path d="M9 6c-1 2-2 3-2 6v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8c0-3-1-4-2-6"/></svg></div>')+
-        '<div class="dn">'+d[0]+'</div><div class="row" style="align-items:center"><b style="color:var(--orange);font-size:17px">'+d[1]+'€</b><button type="button" class="dadd'+(ok?' ok':'')+'" aria-label="Shto '+esc(d[0])+'" data-d="'+i+'">'+(ok?'✓':'+')+'</button></div></div>'}).join('')+'</div>';
+        '<div class="dn">'+d[0]+'</div><div class="row" style="align-items:center"><b style="color:var(--orange);font-size:17px">'+d[1]+'€</b><button type="button" class="dadd'+(ok?' ok':'')+'" aria-label="Shto '+esc(d[0])+'" '+(d[0]==='Lëngje të ndryshme'?'data-juice="1"':'data-d="'+i+'"')+'>'+(ok?'✓':'+')+'</button></div></div>'}).join('')+'</div>';
   } else {
     var L=st.cat==='pije'?DRINKS:HOT;
     h=(st.cat==='nxehta'?'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;background:#FFFFFF;color:#0C0E12;border-radius:18px;padding:16px 24px;margin-bottom:16px"><img src="'+I+'lavazza.webp" alt="Cappuccino Lavazza" width="200" height="160" loading="lazy" style="width:200px;height:auto;flex:none"><div style="flex:1 1 220px"><div style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1B3A8C">Kafe Lavazza</div><div class="disp" style="font-size:34px;margin:4px 0 6px">Espresso, makiato, cappuccino</div><div style="font-size:15px;color:#4A4F59">Çdo ditë nga ora 07:00 · espresso nga 1.00€</div></div></div>':'')+'<div class="list">'+L.map(function(d,i){var key=d[0]+'|',ok=st.added===key;return '<div class="li"><span style="white-space:nowrap;font-weight:500">'+d[0]+'</span><span class="fill"></span><b style="color:var(--orange)">'+d[1]+'€</b><button type="button" class="'+(ok?'ok':'')+'" aria-label="Shto '+d[0]+'" data-d="'+i+'">'+(ok?'✓':'+')+'</button></div>'}).join('')+'</div>';
@@ -481,7 +492,8 @@ function locate(){
 function total(){return st.order.reduce(function(a,k){var it=st.cart[k];return a+(it?unit(it)*it.qty:0)},0)}
 function updLink(){var a=$('send').querySelector('a');if(a)a.href=waLink(total())}
 function trAll(){tr($('combos'));tr($('featured'));tr($('menyja'));tr($('cart'))}
-var DIMG={'Coca Cola 0.33L':'coca-cola-033','Coca Cola Zero 0.33L':'coca-cola-zero','Coca Cola 1.25L':'coca-cola-125','Fanta 0.33L':'fanta','Fanta Exotic 0.33L':'fanta-exotic','Schweppes 0.33L':'schweppes','Tonic 0.33L':'tonic','Ice Tea 0.33L':'ice-tea','Sprite 0.33L':'sprite','Ujë natyral 0.25L':'uje-natyral-025','Ujë mineral 0.25L':'uje-mineral-025','Golden Eagle':'golden-eagle','Laqin 0.25L':'lacin','Red Bull':'red-bull'};
+var JUICES=[['Rrush','grape'],['Mollë','apple'],['Pjeshkë & mollë','peach'],['Karotë, mollë & portokall','carrot'],['Vishnje','visnje'],['Luleshtrydhe & mollë','strawberry'],['Portokall','orange'],['Multivitaminë','multivitamin'],['Boronicë & mollë','blueberry']];
+var DIMG={'Lëngje të ndryshme':'lengje','Coca Cola 0.33L':'coca-cola-033','Coca Cola Zero 0.33L':'coca-cola-zero','Coca Cola 1.25L':'coca-cola-125','Fanta 0.33L':'fanta','Fanta Exotic 0.33L':'fanta-exotic','Schweppes 0.33L':'schweppes','Tonic 0.33L':'tonic','Ice Tea 0.33L':'ice-tea','Sprite 0.33L':'sprite','Ujë natyral 0.25L':'uje-natyral-025','Ujë mineral 0.25L':'uje-mineral-025','Golden Eagle':'golden-eagle','Laqin 0.25L':'lacin','Red Bull':'red-bull'};
 var UP_DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola 1.25L','2.00'],['Fanta 0.33L','1.50'],['Sprite 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Ujë natyral 0.25L','1.00']];
 var UP_SIDES=[['Pomfrit','2.50'],['Keqap Remia','0.15'],['Majonez Remia','0.15'],['Sos Loca','1.00'],['Sos Macho','1.00']];
 var upsDone=false,upsNext=null;
@@ -489,6 +501,9 @@ function upItem(x,kind){var k=x[0]+'|',it=st.cart[k],q=it?it.qty:0,im=DIMG[x[0]]
 function renderUps(){$('upsDrinks').innerHTML=UP_DRINKS.map(function(x){return upItem(x,'drink')}).join('');$('upsSides').innerHTML=UP_SIDES.map(function(x){return upItem(x,'side')}).join('');tr($('ups'))}
 function openUps(next){upsNext=next;renderUps();$('ups').classList.add('show');document.body.style.overflow='hidden'}
 function closeUps(go){$('ups').classList.remove('show');document.body.style.overflow='';upsDone=true;if(go&&upsNext){var f=upsNext;upsNext=null;f()}}
+function renderJ(){$('jrow').innerHTML=JUICES.map(function(j){var n='Lëng Natural – '+j[0],it=st.cart[n+'|'],q=it?it.qty:0;return '<button type="button" class="jc'+(q?' in':'')+'" data-j="'+esc(j[0])+'"><img src="'+I+'pije/lengje/'+j[1]+'.webp?v=1" alt="" loading="lazy"><span>'+esc(j[0])+'</span><span class="pl">'+(q?'✓ '+q:'+ 1.50€')+'</span></button>'}).join('');trAll()}
+function openJ(){renderJ();$('jsh').classList.add('show');document.body.style.overflow='hidden'}
+function closeJ(){$('jsh').classList.remove('show');document.body.style.overflow=$('ups').classList.contains('show')?'hidden':''}
 function renderAll(){renderFeatured();renderMenu();renderCart();trAll()}
 
 document.addEventListener('click',function(e){
@@ -499,6 +514,9 @@ document.addEventListener('click',function(e){
   if(d.f){var f=PIZZAS.filter(function(x){return x[0]===d.f})[0];add(f[0]+'|'+SIZES[st.size],f[0],SIZES[st.size],f[3][st.size],'pizza');return}
   if(d.w){var w=SAND[+d.w];add(w[0]+'|',w[0],'',w[3],'food');return}
   if(d.c){var c=COMBOS[+d.c];add(c[0]+'|',c[0],'',c[3],'food');return}
+  if(d.juice){openJ();return}
+  if(d.j){var jn='Lëng Natural – '+d.j;add(jn+'|',jn,'','1.50','drink');renderJ();return}
+  if(b.id==='jshX'||b.id==='jshGo'){closeJ();return}
   if(d.d){var L=st.cat==='pije'?DRINKS:HOT,x=L[+d.d];add(x[0]+'|',x[0],'',x[1],'drink');return}
   var ci=b.closest('.ci');
   if(ci&&d.q){var it=st.cart[ci.dataset.k];it.qty+=+d.q;if(it.qty<=0)delete st.cart[ci.dataset.k];renderCart();return}
