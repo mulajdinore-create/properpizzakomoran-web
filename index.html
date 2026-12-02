@@ -398,8 +398,8 @@ function renderMenu_(){
 }
 var SHOP=[42.5759055,20.8879187],FREE_KM=5,MAX_KM=10;
 function airKm(a,b){var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)*Math.sin(dg/2);return 2*R*Math.asin(Math.sqrt(x))}
-function fee(){if(st.km==null)return null;return st.km<=FREE_KM?0:Math.ceil(st.km-FREE_KM)}
-function feeLine(){var f=fee();if(f==null)return 'Transporti: falas deri 5 km · +1€ për çdo km shtesë · maks. 10 km';if(st.km>MAX_KM)return 'Jashtë zonës së dërgesës ('+st.km.toFixed(1)+' km)';return 'Transporti ('+st.km.toFixed(1)+' km): '+(f===0?'Falas':eur(f))}
+function fee(){if(st.km==null||st.km>MAX_KM)return null;return st.km<=FREE_KM?0:Math.ceil(st.km-FREE_KM)}
+function feeLine(){var f=fee();if(st.km!=null&&st.km>MAX_KM)return 'Jashtë zonës së dërgesës ('+st.km.toFixed(1)+' km)';if(f==null)return 'Transporti: falas deri 5 km · +1€ për çdo km shtesë · maks. 10 km';return 'Transporti ('+st.km.toFixed(1)+' km): '+(f===0?'Falas':eur(f))}
 function routeKm(){
   st.km=airKm(SHOP,st.loc)*1.3;renderCart();
   var url='https://router.project-osrm.org/route/v1/driving/'+SHOP[1]+','+SHOP[0]+';'+st.loc[1]+','+st.loc[0]+'?overview=false';
