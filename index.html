@@ -424,7 +424,7 @@ function renderMenu_(){
       '<button type="button" class="add'+(ok?' ok':'')+'" data-'+(pz?'p':'w')+'="'+i+'">'+(ok?'U shtua ✓':'+ Shto në porosi')+'</button></div>'}).join('')+'</div>';
   } else if(st.cat==='pije'){
     h='<div class="dgrid">'+DRINKS.map(function(d,i){var key=d[0]+'|',ok=st.added===key,im=DIMG[d[0]];
-      return '<div class="dcard">'+(im?'<img src="'+I+'pije/'+im+'.webp" alt="'+esc(d[0])+'" loading="lazy">':'<div class="dph" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9CA2AE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 4H9z"/><path d="M9 6c-1 2-2 3-2 6v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8c0-3-1-4-2-6"/></svg></div>')+
+      return '<div class="dcard">'+(im?'<img src="'+I+'pije/'+im+'.webp?v=3" alt="'+esc(d[0])+'" loading="lazy">':'<div class="dph" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9CA2AE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 4H9z"/><path d="M9 6c-1 2-2 3-2 6v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8c0-3-1-4-2-6"/></svg></div>')+
         '<div class="dn">'+d[0]+'</div><div class="row" style="align-items:center"><b style="color:var(--orange);font-size:17px">'+d[1]+'€</b><button type="button" class="dadd'+(ok?' ok':'')+'" aria-label="Shto '+esc(d[0])+'" data-d="'+i+'">'+(ok?'✓':'+')+'</button></div></div>'}).join('')+'</div>';
   } else {
     var L=st.cat==='pije'?DRINKS:HOT;
@@ -485,7 +485,7 @@ var DIMG={'Coca Cola 0.33L':'coca-cola-033','Coca Cola Zero 0.33L':'coca-cola-ze
 var UP_DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola 1.25L','2.00'],['Fanta 0.33L','1.50'],['Sprite 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Ujë natyral 0.25L','1.00']];
 var UP_SIDES=[['Pomfrit','2.50'],['Keqap Remia','0.15'],['Majonez Remia','0.15'],['Sos Loca','1.00'],['Sos Macho','1.00']];
 var upsDone=false,upsNext=null;
-function upItem(x,kind){var k=x[0]+'|',it=st.cart[k],q=it?it.qty:0,im=DIMG[x[0]];return '<button type="button" class="upi'+(q?' in':'')+'" data-up="'+esc(x[0])+'" data-upp="'+x[1]+'" data-upk="'+kind+'">'+(im?'<img src="'+I+'pije/'+im+'.webp" alt="" width="40" height="40" style="width:40px;height:40px;flex:none;border-radius:8px;object-fit:contain">':'')+'<span style="flex:1">'+esc(x[0])+'<small>'+x[1]+'€</small></span><span class="pl">'+(q?'✓ '+q:'+')+'</span></button>'}
+function upItem(x,kind){var k=x[0]+'|',it=st.cart[k],q=it?it.qty:0,im=DIMG[x[0]];return '<button type="button" class="upi'+(q?' in':'')+'" data-up="'+esc(x[0])+'" data-upp="'+x[1]+'" data-upk="'+kind+'">'+(im?'<img src="'+I+'pije/'+im+'.webp?v=3" alt="" width="40" height="40" style="width:40px;height:40px;flex:none;border-radius:8px;object-fit:contain">':'')+'<span style="flex:1">'+esc(x[0])+'<small>'+x[1]+'€</small></span><span class="pl">'+(q?'✓ '+q:'+')+'</span></button>'}
 function renderUps(){$('upsDrinks').innerHTML=UP_DRINKS.map(function(x){return upItem(x,'drink')}).join('');$('upsSides').innerHTML=UP_SIDES.map(function(x){return upItem(x,'side')}).join('');tr($('ups'))}
 function openUps(next){upsNext=next;renderUps();$('ups').classList.add('show');document.body.style.overflow='hidden'}
 function closeUps(go){$('ups').classList.remove('show');document.body.style.overflow='';upsDone=true;if(go&&upsNext){var f=upsNext;upsNext=null;f()}}
