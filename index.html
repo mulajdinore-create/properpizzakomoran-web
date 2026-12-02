@@ -317,13 +317,13 @@ var DICT={
 'Salca dhe susami duke u shtruar në brumë':'Sauce and sesame being spread on the dough','Pica duke u pjekur në furrë':'Pizza baking in the oven','Pica e gatshme në kutinë e Proper Pizza':'Finished pizza in a Proper Pizza box',
 'Espresso Lavazza duke u derdhur në filxhan':'Lavazza espresso pouring into a cup','Shoqëria ndan një pica Proper':'Friends sharing a Proper pizza','Pica 60 cm në dërrasë druri':'60 cm pizza on a wooden board',
 'Dërgesa e Proper Pizza deri në 24:00 çdo ditë':'Proper Pizza delivery until 24:00 every day','Pica në kutinë e Proper Pizza':'Pizza in a Proper Pizza box','Ti porosit, ne ta sjellim – dërgesa e Proper Pizza':'You order, we deliver – Proper Pizza delivery',
-'Djathë ekstra':'Extra cheese','Suxhuk':'Sujuk','Kërpudha':'Mushrooms','Vezë':'Egg','Ullinj':'Olives','Kikirika':'Peanuts','Majonez Remia':'Remia mayonnaise','Misër':'Corn','Pomfrit':'Fries','Sos':'Sauce'
+'Djathë ekstra':'Extra cheese','Suxhuk':'Sujuk','Kërpudha':'Mushrooms','Vezë':'Egg','Ullinj':'Olives','Kikirika':'Peanuts','Majonez Remia':'Remia mayonnaise','Keqap Remia':'Remia ketchup','Misër':'Corn','Pomfrit':'Fries','Sos':'Sauce'
 };
 var PAT=[
 [/^Shto (.+) · (\d+ cm) · (.+)$/,'Add $1 · $2 · $3'],[/^(\d+) artikull · (.+)$/,'$1 item · $2'],[/^(\d+) artikuj · (.+)$/,'$1 items · $2'],
 [/^· Shiko porosinë & adresën$/,'· View order & address'],[/^· Mbyll$/,'· Close'],[/^(.+) \/ copë$/,'$1 each'],
 [/^Transporti \((.+) km\): Falas$/,'Delivery ($1 km): Free'],[/^Transporti \((.+) km\): (.+)$/,'Delivery ($1 km): $2'],
-[/^\+ (Kikirika|Majonez Remia|Misër|Pomfrit|Sos|Ullinj|Vezë) (.+)$/,function(m,a,b){return '+ '+(DICT[a]||a)+' '+b}],
+[/^\+ (Kikirika|Keqap Remia|Majonez Remia|Misër|Pomfrit|Sos|Ullinj|Vezë) (.+)$/,function(m,a,b){return '+ '+(DICT[a]||a)+' '+b}],
 [/^(\d+ cm) – (.+)$/,function(m,a,b){return a+' – '+(DICT[b]||b)}],[/^Jashtë zonës së dërgesës \((.+) km\)$/,'Outside delivery area ($1 km)'],[/^Nuk dërgojmë mbi 10 km \((.+) km\)\. Mund ta marrësh te picëria ose na thirr: (.+)$/,'We don\'t deliver beyond 10 km ($1 km). You can pick it up at the pizzeria or call us: $2'],[/^Shto (.+)$/,'Add $1'],[/^Shënim për (.+)$/,'Note for $1']
 ];
 function tr1(v){var t=v.trim();if(!t)return v;var o=DICT[t];if(o==null){for(var i=0;i<PAT.length;i++){if(PAT[i][0].test(t)){o=t.replace(PAT[i][0],PAT[i][1]);break}}}return o==null?v:v.replace(t,o)}
@@ -348,7 +348,7 @@ var PIZZAS=[
 var SAND=[['Sandwich Proper','Proshutë, suxhuk, djathë','sandwich','2.50'],['Sandwich Proshutë','Proshutë, djathë','proshute','2.80'],['Sandwich Peperoni','Suxhuk, djathë','sugjuk','2.80'],['Sandwich Tuna','Tuna, djathë','tuna-s','3.00']];
 var DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola Zero 0.33L','1.50'],['Coca Cola 1.25L','1.80'],['Fanta 0.33L','1.50'],['Fanta Exotic 0.33L','1.50'],['Sprite 0.33L','1.50'],['Schweppes 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Tonic 0.33L','1.50'],['Laqin 0.25L','1.00'],['Ujë natyral 0.25L','1.00'],['Ujë natyral 1L','2.00'],['Ujë mineral 0.25L','1.00'],['Ujë mineral 1L','2.00'],['Golden Eagle','1.50'],['Red Bull','3.00'],['Lëngje të ndryshme','1.50']];
 var HOT=[['Espresso','1.00'],['Double Espresso','2.00'],['Makiato e vogël','1.00'],['Makiato e madhe','1.30'],['Pa plum','1.20'],['Ness Classic','1.30'],['Ness Vanille','1.30'],['Bambi','0.80'],['Cappuccino','1.30'],['Amerikane','1.20'],['Çaj','1.00'],['Çaj i zi','0.70'],['Çokollatë e nxehtë','1.30']];
-var EXTRAS=[['kikirika','Kikirika',0.5],['majonez','Majonez Remia',0.15],['miser','Misër',0.5],['pomfrit','Pomfrit',2.5],['sos','Sos',1.0],['ullinj','Ullinj',0.5],['veze','Vezë',1.0]];
+var EXTRAS=[['kikirika','Kikirika',0.5],['keqap','Keqap Remia',0.15],['majonez','Majonez Remia',0.15],['miser','Misër',0.5],['pomfrit','Pomfrit',2.5],['sos','Sos',1.0],['ullinj','Ullinj',0.5],['veze','Vezë',1.0]];
 var COMBOS=[['Kombo Solo','Pica Proper 30 cm + Coca Cola 0.33L','proper','6.50','7.00'],['Kombo Familja','Pica Proper 60 cm + Coca Cola 1.25L','macho','18.00','18.80'],['Kombo Sandwich','Sandwich Proper + Ice Tea 0.33L','sandwich','3.50','4.00']];
 
 var ORDER='#'+(function(){var d=new Date();return ('0'+d.getHours()).slice(-2)+('0'+d.getMinutes()).slice(-2)+'-'+Math.floor(10+Math.random()*90)})();
