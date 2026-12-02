@@ -115,6 +115,16 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 .cbox{max-width:720px!important}.cpanel{max-height:64vh!important}
 .grid{gap:24px}
 }
+#ups{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;padding:12px}
+#ups.show{display:flex}
+.upbox{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--text);color:var(--bg);border-radius:22px;padding:22px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:up .25s ease both}
+.upgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 16px}
+.upi{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:8px 10px 8px 14px;border-radius:14px;border:1px solid #DDDDD6;background:#fff;font:600 15px Inter,sans-serif;color:var(--bg);cursor:pointer;text-align:left}
+.upi small{display:block;font-weight:500;color:#5B616C;font-size:13px}
+.upi .pl{flex:none;min-width:36px;height:36px;border-radius:10px;background:var(--orange);color:#160E05;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;padding:0 8px}
+.upi.in{border-color:var(--green);background:#EAF8EF}.upi.in .pl{background:var(--green);color:#fff}
+.uph{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5B616C;margin-top:6px}
+@media (min-width:700px){#ups{align-items:center}}
 /* cart */
 #cart{position:fixed;left:0;right:0;bottom:14px;z-index:50;padding:0 12px;display:none;justify-content:center}
 #cart.show{display:flex}
@@ -251,6 +261,13 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 <div style="border-top:1px solid #1C2027;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:#7D8390"><span>© 2026 Proper Pizza Komoran</span><span>048 733 999</span></div>
 </div></footer>
 
+<div id="ups" role="dialog" aria-modal="true" aria-labelledby="upsT"><div class="upbox">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="disp" id="upsT" style="font-size:34px">A do të shtosh diçka?</div><div style="font-size:15px;color:#5B616C;margin-top:4px">Pije të ftohta, pomfrit apo salca për picën</div></div><button type="button" class="q" id="upsX" aria-label="Mbyll">✕</button></div>
+<div class="uph">Pije</div><div class="upgrid" id="upsDrinks"></div>
+<div class="uph">Shtesa</div><div class="upgrid" id="upsSides"></div>
+<button type="button" class="btn btn-o" id="upsGo" style="width:100%">Vazhdo te lokacioni →</button>
+<button type="button" id="upsNo" style="width:100%;margin-top:6px;min-height:44px;background:none;border:none;font:600 15px Inter,sans-serif;color:#5B616C;cursor:pointer">Jo, faleminderit</button>
+</div></div>
 <div id="cart" aria-live="polite"><div class="cbox" id="cbox">
 <div class="cpanel">
 <div style="font-weight:800;font-size:18px;padding-bottom:4px">Porosia jote</div>
@@ -317,7 +334,7 @@ var DICT={
 'Salca dhe susami duke u shtruar në brumë':'Sauce and sesame being spread on the dough','Pica duke u pjekur në furrë':'Pizza baking in the oven','Pica e gatshme në kutinë e Proper Pizza':'Finished pizza in a Proper Pizza box',
 'Espresso Lavazza duke u derdhur në filxhan':'Lavazza espresso pouring into a cup','Shoqëria ndan një pica Proper':'Friends sharing a Proper pizza','Pica 60 cm në dërrasë druri':'60 cm pizza on a wooden board',
 'Dërgesa e Proper Pizza deri në 24:00 çdo ditë':'Proper Pizza delivery until 24:00 every day','Pica në kutinë e Proper Pizza':'Pizza in a Proper Pizza box','Ti porosit, ne ta sjellim – dërgesa e Proper Pizza':'You order, we deliver – Proper Pizza delivery',
-'Djathë ekstra':'Extra cheese','Suxhuk':'Sujuk','Kërpudha':'Mushrooms','Vezë':'Egg','Ullinj':'Olives','Kikirika':'Peanuts','Majonez Remia':'Remia mayonnaise','Keqap Remia':'Remia ketchup','Misër':'Corn','Pomfrit':'Fries','Sos':'Sauce','Sos Loca':'Loca sauce','Sos Macho':'Macho sauce'
+'A do të shtosh diçka?':'Anything to add?','Pije të ftohta, pomfrit apo salca për picën':'Cold drinks, fries or sauces for your pizza','Shtesa':'Sides','Vazhdo te lokacioni →':'Continue to location →','Jo, faleminderit':'No, thanks','Mbyll':'Close','Djathë ekstra':'Extra cheese','Suxhuk':'Sujuk','Kërpudha':'Mushrooms','Vezë':'Egg','Ullinj':'Olives','Kikirika':'Peanuts','Majonez Remia':'Remia mayonnaise','Keqap Remia':'Remia ketchup','Misër':'Corn','Pomfrit':'Fries','Sos':'Sauce','Sos Loca':'Loca sauce','Sos Macho':'Macho sauce'
 };
 var PAT=[
 [/^Shto (.+) · (\d+ cm) · (.+)$/,'Add $1 · $2 · $3'],[/^(\d+) artikull · (.+)$/,'$1 item · $2'],[/^(\d+) artikuj · (.+)$/,'$1 items · $2'],
@@ -420,7 +437,7 @@ function renderCart_(){
   $('citems').innerHTML=st.order.map(function(k){var it=st.cart[k],u=unit(it),t=u*it.qty;count+=it.qty;total+=t;
     var s='<div class="ci" data-k="'+esc(k)+'"><div class="r"><div style="flex:1;min-width:0"><b style="font-size:15px">'+esc(it.name)+(it.size?' · '+it.size:'')+'</b><div style="font-size:13px;color:#5B616C">'+eur(u)+' / copë</div></div>'+
       '<button type="button" class="q" aria-label="Hiq një" data-q="-1">−</button><b style="min-width:22px;text-align:center">'+it.qty+'</b><button type="button" class="q" aria-label="Shto një" data-q="1">+</button><b style="min-width:62px;text-align:right">'+eur(t)+'</b></div>';
-    if(it.kind!=='drink')s+='<input class="note" type="text" aria-label="Shënim për '+esc(it.name)+'" placeholder="Shënim, p.sh. pa kaçkavall, pa kërpudha" value="'+esc(it.note)+'">';
+    if(it.kind!=='drink'&&it.kind!=='side')s+='<input class="note" type="text" aria-label="Shënim për '+esc(it.name)+'" placeholder="Shënim, p.sh. pa kaçkavall, pa kërpudha" value="'+esc(it.note)+'">';
     if(it.kind==='pizza')s+='<div class="chips"><span style="font-size:13px;font-weight:600;color:#5B616C;align-self:center">Ekstra:</span>'+EXTRAS.map(function(e){var on=it.extras.indexOf(e[0])>-1;return '<button type="button" aria-pressed="'+on+'" class="'+(on?'on':'')+'" data-x="'+e[0]+'">+ '+e[1]+' '+eur(e[2])+'</button>'}).join('')+'</div>';
     return s+'</div>'}).join('');
   var f=fee();$('feeRow').textContent=feeLine();var grand=total+(f||0);
@@ -452,6 +469,13 @@ function locate(){
 function total(){return st.order.reduce(function(a,k){var it=st.cart[k];return a+(it?unit(it)*it.qty:0)},0)}
 function updLink(){var a=$('send').querySelector('a');if(a)a.href=waLink(total())}
 function trAll(){tr($('combos'));tr($('featured'));tr($('menyja'));tr($('cart'))}
+var UP_DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola 1.25L','1.80'],['Fanta 0.33L','1.50'],['Sprite 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Ujë natyral 0.25L','1.00']];
+var UP_SIDES=[['Pomfrit','2.50'],['Keqap Remia','0.15'],['Majonez Remia','0.15'],['Sos Loca','1.00'],['Sos Macho','1.00']];
+var upsDone=false,upsNext=null;
+function upItem(x,kind){var k=x[0]+'|',it=st.cart[k],q=it?it.qty:0;return '<button type="button" class="upi'+(q?' in':'')+'" data-up="'+esc(x[0])+'" data-upp="'+x[1]+'" data-upk="'+kind+'"><span>'+esc(x[0])+'<small>'+x[1]+'€</small></span><span class="pl">'+(q?'✓ '+q:'+')+'</span></button>'}
+function renderUps(){$('upsDrinks').innerHTML=UP_DRINKS.map(function(x){return upItem(x,'drink')}).join('');$('upsSides').innerHTML=UP_SIDES.map(function(x){return upItem(x,'side')}).join('');tr($('ups'))}
+function openUps(next){upsNext=next;renderUps();$('ups').classList.add('show');document.body.style.overflow='hidden'}
+function closeUps(go){$('ups').classList.remove('show');document.body.style.overflow='';upsDone=true;if(go&&upsNext){var f=upsNext;upsNext=null;f()}}
 function renderAll(){renderFeatured();renderMenu();renderCart();trAll()}
 
 document.addEventListener('click',function(e){
@@ -467,8 +491,11 @@ document.addEventListener('click',function(e){
   if(ci&&d.q){var it=st.cart[ci.dataset.k];it.qty+=+d.q;if(it.qty<=0)delete st.cart[ci.dataset.k];renderCart();return}
   if(ci&&d.x){var it2=st.cart[ci.dataset.k],i=it2.extras.indexOf(d.x);if(i>-1)it2.extras.splice(i,1);else it2.extras.push(d.x);renderCart();return}
   if(b.id==='sum'){st.open=!st.open;renderCart();return}
-  if(b.id==='locbtn'){locate();return}
-  if(b.id==='needloc'){st.open=true;renderCart();locate();return}
+  if(b.dataset.up){var n=b.dataset.up;add(n+'|',n,'',b.dataset.upp,b.dataset.upk);renderUps();return}
+  if(b.id==='upsGo'||b.id==='upsNo'){closeUps(true);return}
+  if(b.id==='upsX'){closeUps(false);return}
+  if(b.id==='locbtn'){if(!upsDone){openUps(locate);return}locate();return}
+  if(b.id==='needloc'){st.open=true;renderCart();if(!upsDone){openUps(locate);return}locate();return}
 });
 document.addEventListener('input',function(e){
   if(e.target.classList.contains('note')){var k=e.target.closest('.ci').dataset.k;if(st.cart[k])st.cart[k].note=e.target.value;updLink()}
