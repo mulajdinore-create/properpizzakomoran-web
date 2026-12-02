@@ -30,7 +30,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--orange)}
 img{max-width:100%;height:auto}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .disp{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:1}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 26px;border-radius:12px;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent}
@@ -108,6 +108,13 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 .gi:hover img{transform:scale(1.05)}
 .gi figcaption{position:absolute;left:12px;bottom:12px;background:rgba(12,14,18,.82);color:var(--text);font-size:14px;font-weight:600;padding:7px 12px;border-radius:10px}
 @media (max-width:900px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.gi{flex:0 0 72%;scroll-snap-align:start}}
+@media (min-width:1100px){
+.hero h1{font-size:clamp(96px,7vw,128px)}.hero p{font-size:21px;max-width:600px}
+.hero-img>div{max-width:640px!important}
+.steps{max-width:1100px!important}
+.cbox{max-width:720px!important}.cpanel{max-height:64vh!important}
+.grid{gap:24px}
+}
 /* cart */
 #cart{position:fixed;left:0;right:0;bottom:14px;z-index:50;padding:0 12px;display:none;justify-content:center}
 #cart.show{display:flex}
