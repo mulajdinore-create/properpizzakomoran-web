@@ -125,6 +125,13 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 .upi.in{border-color:var(--green);background:#EAF8EF}.upi.in .pl{background:var(--green);color:#fff}
 .uph{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5B616C;margin-top:6px}
 @media (min-width:700px){#ups{align-items:center}}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
+.dcard:hover{transform:translateY(-4px);border-color:var(--orange)}
+.dcard img,.dph{width:100%;aspect-ratio:1;border-radius:12px;background:#fff;object-fit:contain;display:flex;align-items:center;justify-content:center}
+.dn{font-weight:600;font-size:15px;line-height:1.3;min-height:39px}
+.dadd{width:44px;height:44px;flex:none;border-radius:12px;border:none;background:var(--orange);color:#160E05;font:800 20px Inter,sans-serif;cursor:pointer}
+.dadd.ok{background:var(--green);color:#fff}
 /* cart */
 #cart{position:fixed;left:0;right:0;bottom:14px;z-index:50;padding:0 12px;display:none;justify-content:center}
 #cart.show{display:flex}
@@ -414,6 +421,10 @@ function renderMenu_(){
     h='<div class="grid">'+arr.map(function(p,i){var pz=st.cat==='pica',price=pz?p[3][st.size]:p[3],key=p[0]+'|'+(pz?SIZES[st.size]:''),ok=st.added===key;
       return '<div class="card"><img src="'+I+p[2]+'.webp" alt="'+p[0]+'" loading="lazy" style="width:100%;aspect-ratio:'+(pz?'1':'3/2')+';object-fit:contain"><div class="row"><b style="font-size:19px">'+p[0]+'</b><span class="price">'+price+'€</span></div><div class="desc">'+p[1]+'</div>'+
       '<button type="button" class="add'+(ok?' ok':'')+'" data-'+(pz?'p':'w')+'="'+i+'">'+(ok?'U shtua ✓':'+ Shto në porosi')+'</button></div>'}).join('')+'</div>';
+  } else if(st.cat==='pije'){
+    h='<div class="dgrid">'+DRINKS.map(function(d,i){var key=d[0]+'|',ok=st.added===key,im=DIMG[d[0]];
+      return '<div class="dcard">'+(im?'<img src="'+I+'pije/'+im+'.webp" alt="'+esc(d[0])+'" loading="lazy">':'<div class="dph" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9CA2AE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 4H9z"/><path d="M9 6c-1 2-2 3-2 6v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8c0-3-1-4-2-6"/></svg></div>')+
+        '<div class="dn">'+d[0]+'</div><div class="row" style="align-items:center"><b style="color:var(--orange);font-size:17px">'+d[1]+'€</b><button type="button" class="dadd'+(ok?' ok':'')+'" aria-label="Shto '+esc(d[0])+'" data-d="'+i+'">'+(ok?'✓':'+')+'</button></div></div>'}).join('')+'</div>';
   } else {
     var L=st.cat==='pije'?DRINKS:HOT;
     h=(st.cat==='nxehta'?'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;background:#FFFFFF;color:#0C0E12;border-radius:18px;padding:16px 24px;margin-bottom:16px"><img src="'+I+'lavazza.webp" alt="Cappuccino Lavazza" width="200" height="160" loading="lazy" style="width:200px;height:auto;flex:none"><div style="flex:1 1 220px"><div style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1B3A8C">Kafe Lavazza</div><div class="disp" style="font-size:34px;margin:4px 0 6px">Espresso, makiato, cappuccino</div><div style="font-size:15px;color:#4A4F59">Çdo ditë nga ora 07:00 · espresso nga 1.00€</div></div></div>':'')+'<div class="list">'+L.map(function(d,i){var key=d[0]+'|',ok=st.added===key;return '<div class="li"><span style="white-space:nowrap;font-weight:500">'+d[0]+'</span><span class="fill"></span><b style="color:var(--orange)">'+d[1]+'€</b><button type="button" class="'+(ok?'ok':'')+'" aria-label="Shto '+d[0]+'" data-d="'+i+'">'+(ok?'✓':'+')+'</button></div>'}).join('')+'</div>';
@@ -469,10 +480,11 @@ function locate(){
 function total(){return st.order.reduce(function(a,k){var it=st.cart[k];return a+(it?unit(it)*it.qty:0)},0)}
 function updLink(){var a=$('send').querySelector('a');if(a)a.href=waLink(total())}
 function trAll(){tr($('combos'));tr($('featured'));tr($('menyja'));tr($('cart'))}
+var DIMG={'Coca Cola 0.33L':'coca-cola-033','Coca Cola Zero 0.33L':'coca-cola-zero','Coca Cola 1.25L':'coca-cola-125','Fanta 0.33L':'fanta','Fanta Exotic 0.33L':'fanta-exotic','Schweppes 0.33L':'schweppes','Tonic 0.33L':'tonic','Ice Tea 0.33L':'ice-tea','Ujë natyral 0.25L':'uje-025','Golden Eagle':'golden-eagle','Red Bull':'red-bull'};
 var UP_DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola 1.25L','2.00'],['Fanta 0.33L','1.50'],['Sprite 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Ujë natyral 0.25L','1.00']];
 var UP_SIDES=[['Pomfrit','2.50'],['Keqap Remia','0.15'],['Majonez Remia','0.15'],['Sos Loca','1.00'],['Sos Macho','1.00']];
 var upsDone=false,upsNext=null;
-function upItem(x,kind){var k=x[0]+'|',it=st.cart[k],q=it?it.qty:0;return '<button type="button" class="upi'+(q?' in':'')+'" data-up="'+esc(x[0])+'" data-upp="'+x[1]+'" data-upk="'+kind+'"><span>'+esc(x[0])+'<small>'+x[1]+'€</small></span><span class="pl">'+(q?'✓ '+q:'+')+'</span></button>'}
+function upItem(x,kind){var k=x[0]+'|',it=st.cart[k],q=it?it.qty:0,im=DIMG[x[0]];return '<button type="button" class="upi'+(q?' in':'')+'" data-up="'+esc(x[0])+'" data-upp="'+x[1]+'" data-upk="'+kind+'">'+(im?'<img src="'+I+'pije/'+im+'.webp" alt="" width="40" height="40" style="width:40px;height:40px;flex:none;border-radius:8px;object-fit:contain;background:#fff">':'')+'<span style="flex:1">'+esc(x[0])+'<small>'+x[1]+'€</small></span><span class="pl">'+(q?'✓ '+q:'+')+'</span></button>'}
 function renderUps(){$('upsDrinks').innerHTML=UP_DRINKS.map(function(x){return upItem(x,'drink')}).join('');$('upsSides').innerHTML=UP_SIDES.map(function(x){return upItem(x,'side')}).join('');tr($('ups'))}
 function openUps(next){upsNext=next;renderUps();$('ups').classList.add('show');document.body.style.overflow='hidden'}
 function closeUps(go){$('ups').classList.remove('show');document.body.style.overflow='';upsDone=true;if(go&&upsNext){var f=upsNext;upsNext=null;f()}}
