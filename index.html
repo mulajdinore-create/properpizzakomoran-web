@@ -133,7 +133,7 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.spin,.hero-txt,.dot{animation:none}.card,.card img{transition:none}}
-@media (max-width:700px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.sizes{gap:6px}.sizes button{padding:10px 2px}.sizes .cm{font-size:20px}.sizes .who{font-size:12px}.steps{gap:10px!important}.steps figure{padding-top:0!important}.steps figcaption{font-size:13px}nav a.l{display:none}.cta{padding:36px 24px}body{padding-bottom:90px}}
+@media (max-width:700px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.sizes{gap:6px}.sizes button{padding:10px 2px}.sizes .cm{font-size:20px}.sizes .who{font-size:12px}.steps{gap:10px!important}.steps figure{padding-top:0!important}.steps figcaption{font-size:13px}nav a.l:not(.lang){display:none}.cta{padding:36px 24px}body{padding-bottom:90px}}
 </style>
 </head>
 <body>
@@ -144,6 +144,7 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 <a class="brand" href="#"><img src="img/logo.webp" alt="Proper Pizza"><span><span class="disp" style="font-size:24px">Proper Pizza</span><small>Komoran</small></span></a>
 <nav aria-label="Navigimi">
 <a class="l" href="#te-preferuarat">Më të preferuarat</a><a class="l" href="#kafe">Kafe</a><a class="l" href="#menyja">Menyja</a><a class="l" href="#kontakti">Kontakti</a>
+<a class="l lang" href="?lang=en" id="langLink" style="font-weight:700;border:1px solid #2A2F38;border-radius:8px;padding:6px 10px;display:inline-block">EN</a>
 <a class="btn btn-o" href="#menyja" style="min-height:44px;padding:10px 20px;border-radius:10px">Porosit tani</a>
 </nav>
 </div></header>
@@ -213,7 +214,7 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 </div>
 <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:18px">
 <h2 class="disp" style="margin:0">Ti porosit,<br>ne ta sjellim!</h2>
-<p style="margin:0;font-size:18px;line-height:1.55;color:#3A2208">Zgjidh nga menyja, shto lokacionin dhe dërgoje porosinë në WhatsApp – ose thjesht na thirr. Pica të vjen e nxehtë, direkt nga furra.</p>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#3A2208">Zgjidh nga menyja, shto lokacionin dhe dërgoje porosinë në WhatsApp – ose thjesht na thirr. Dërgesa është falas deri në 5 km, pastaj 1€ për çdo km shtesë.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn dark" href="#menyja">Porosit online</a><a class="btn" href="tel:+38348733999" style="border-color:#160E05;color:#160E05">048 733 999</a></div>
 </div>
 </div></div>
@@ -247,6 +248,7 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 <div class="cpanel">
 <div style="font-weight:800;font-size:18px;padding-bottom:4px">Porosia jote</div>
 <div id="citems"></div>
+<div id="feeRow" style="font-size:14px;font-weight:600;color:#0C0E12;background:#FFF1E2;border-radius:10px;padding:10px 12px;margin-top:10px"></div>
 <div style="padding:14px 0 10px">
 <div style="display:flex;gap:8px;margin-bottom:10px"><div style="flex:1"><label for="emri" style="font-weight:700;font-size:15px">Emri</label><input id="emri" class="inp" type="text" autocomplete="name" placeholder="Emri" style="margin-top:4px"></div><div style="flex:1"><label for="telefoni" style="font-weight:700;font-size:15px">Telefoni</label><input id="telefoni" class="inp" type="tel" inputmode="tel" autocomplete="tel" placeholder="04X XXX XXX" style="margin-top:4px"></div></div>
 <label for="adresa" style="font-weight:700;font-size:15px">Adresa e dërgesës</label>
@@ -261,6 +263,66 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 
 <script>
 (function(){
+// ---- Gjuha: SQ / EN ----
+var LANG=(function(){var q=new URLSearchParams(location.search).get('lang');try{if(q)localStorage.setItem('pp-lang',q);return q||localStorage.getItem('pp-lang')||'sq'}catch(e){return q||'sq'}})();
+var EN=LANG==='en';
+var DICT={
+'Kafe nga 07:00 · Pica dhe dërgesa 09:00 – 24:00':'Coffee from 07:00 · Pizza & delivery 09:00 – 24:00','Porosit: 048 733 999':'Order: 048 733 999',
+'Më të preferuarat':'Favourites','Kafe':'Coffee','Menyja':'Menu','Kontakti':'Contact','Porosit tani':'Order now',
+'Mbyllur · kafeja nga 07:00':'Closed · coffee from 07:00','Hapur tani · deri në 24:00':'Open now · until 24:00','Kafeja hapur · picat nga 09:00':'Coffee open · pizza from 09:00',
+'Picëria e Komoranit':"Komoran's pizzeria",'Pica e bërë':'Pizza made','siç duhet.':'the proper way.',
+'Dymbëdhjetë receta, katër madhësi nga 20 deri në 60 cm, sandviçe dhe kafe. Ulu te ne ose porosit dhe ta sjellim në shtëpi.':'Twelve recipes, four sizes from 20 to 60 cm, sandwiches and coffee. Eat in, or order and we deliver to your door.',
+'Porosit online':'Order online','Thirr 048 733 999':'Call 048 733 999','Pica e shtëpisë':'House pizza','Proper · nga 3.00€':'Proper · from 3.00€',
+'Dërgesë në shtëpi':'Home delivery','Porosit online ose me telefon':'Order online or by phone','Hapur 07:00 – 24:00':'Open 07:00 – 24:00','Kafe nga 07:00 · Pica nga 09:00':'Coffee from 07:00 · Pizza from 09:00',
+'4 madhësi':'4 sizes','20, 30, 40 dhe 60 cm':'20, 30, 40 and 60 cm','Nga kuzhina jonë':'From our kitchen','Nga brumi te dera jote':'From dough to your door',
+'Salca shtrihet me dorë, susami hidhet në buzë, pica piqet sapo e porosit dhe del e nxehtë në kuti – gati për ty.':'Sauce spread by hand, sesame on the crust, baked the moment you order and boxed hot – ready for you.',
+'1 · Përgatitja':'1 · Preparing','2 · Në furrë':'2 · In the oven','3 · Gati për ty':'3 · Ready for you','Zgjidh picën tënde':'Choose your pizza',
+'Kafe Lavazza':'Lavazza coffee','Fillo ditën':'Start your day','te Proper':'at Proper',
+'Te ne gjen edhe kafen Lavazza – espresso, makiato e cappuccino. Kafeja shërbehet çdo ditë nga ora 07:00.':'We also serve Lavazza coffee – espresso, macchiato and cappuccino. Coffee is served every day from 07:00.',
+'Shiko pijet e nxehta':'See hot drinks','Të zgjedhurat e klientëve':"Our customers' picks",'nga':'from','Çmimet në euro':'Prices in euro','Menyja e plotë':'Full menu',
+'Pica':'Pizza','Pije':'Drinks','Pijet e nxehta':'Hot drinks','Madhësia:':'Size:','Për fëmijë':'For kids','1 person':'1 person','2 persona':'2 people','4 persona':'4 people',
+'+ Shto në porosi':'+ Add to order','U shtua ✓':'Added ✓','+ Shto':'+ Add',
+'Sos, djathë, përshutë, suxhuk, kërpudha':'Sauce, cheese, ham, sujuk, mushrooms','Sos, djathë':'Sauce, cheese','Sos, djathë, përshutë, kërpudha':'Sauce, cheese, ham, mushrooms',
+'Sos, djathë, suxhuk, kërpudha':'Sauce, cheese, sujuk, mushrooms','Sos, djathë, tuna':'Sauce, cheese, tuna','Sos, djathë, suxhuk, vezë':'Sauce, cheese, sujuk, egg',
+'Salcë proper, djathë proper, salcë macho, qofteza pule, erëza, susam':'Proper sauce, Proper cheese, macho sauce, chicken meatballs, spices, sesame',
+'Sos domatesh, djathë, suxhuk, sos loca':'Tomato sauce, cheese, sujuk, loca sauce','Sos domatesh, djathë, suxhuk, sos BBQ':'Tomato sauce, cheese, sujuk, BBQ sauce',
+'Sos, djathë, kërpudha':'Sauce, cheese, mushrooms','Sos, djathë, domate, speca, misër':'Sauce, cheese, tomato, peppers, corn','Nutella, dredhëza, banane':'Nutella, strawberries, banana',
+'Vegjetariane':'Vegetarian','Përshutë':'Ham','Proshutë, suxhuk, djathë':'Ham, sujuk, cheese','Proshutë, djathë':'Ham, cheese','Suxhuk, djathë':'Sujuk, cheese','Tuna, djathë':'Tuna, cheese',
+'Ujë natyral 0.25L':'Still water 0.25L','Ujë natyral 1L':'Still water 1L','Ujë mineral 0.25L':'Sparkling water 0.25L','Ujë mineral 1L':'Sparkling water 1L','Lëngje të ndryshme':'Assorted juices','Laqin 0.25L':'Laqin (yoghurt drink) 0.25L',
+'Makiato e vogël':'Small macchiato','Makiato e madhe':'Large macchiato','Pa plum':'Coffee without foam','Amerikane':'Americano','Çaj':'Tea','Çaj i zi':'Black tea','Çokollatë e nxehtë':'Hot chocolate',
+'Espresso, makiato, cappuccino':'Espresso, macchiato, cappuccino','Çdo ditë nga ora 07:00 · espresso nga 1.00€':'Every day from 07:00 · espresso from 1.00€',
+'Galeria':'Gallery','Momente nga Proper':'Moments at Proper','Pica për shoqërinë':'Pizza for friends','60 cm · për 4 persona':'60 cm · for 4 people','Dërgesë deri në 24:00':'Delivery until 24:00','Gati për ty':'Ready for you',
+'Ti porosit,':'You order,','ne ta sjellim!':'we deliver!',
+'Zgjidh nga menyja, shto lokacionin dhe dërgoje porosinë në WhatsApp – ose thjesht na thirr. Dërgesa është falas deri në 5 km, pastaj 1€ për çdo km shtesë.':'Pick from the menu, add your location and send the order on WhatsApp – or just call us. Delivery is free up to 5 km, then 1€ for each extra km.',
+'Na vizitoni':'Visit us','Adresa':'Address','4.6 ★ nga klientët në Google':'4.6 ★ from customers on Google','Hap në Google Maps':'Open in Google Maps',
+'Orari · çdo ditë':'Hours · every day','Kafe: 07:00 – 24:00':'Coffee: 07:00 – 24:00','Pica & dërgesa: 09:00 – 24:00':'Pizza & delivery: 09:00 – 24:00','Porosi':'Orders','Na ndiqni':'Follow us',
+'Pica, sandviçe dhe kafe Lavazza në Komoran. Kafe nga 07:00, pica nga 09:00 – 24:00.':'Pizza, sandwiches and Lavazza coffee in Komoran. Coffee from 07:00, pizza 09:00 – 24:00.',
+'Porosia jote':'Your order','Emri':'Name','Telefoni':'Phone','Adresa e dërgesës':'Delivery address',
+'Numri i telefonit dhe lokacioni kërkohen që shoferi ta gjejë shtëpinë. Nëse lokacioni nuk merret, shkruaj adresën e plotë.':'Your phone number and location are needed so the driver can find you. If the location fails, type your full address.',
+'Përdor vendndodhjen time':'Use my location','Duke e gjetur…':'Finding you…','Vendndodhja u shtua ✓':'Location added ✓',
+'Shto lokacionin për të porositur':'Add your location to order','Dërgo në WhatsApp':'Send on WhatsApp','Shkruaj numrin e telefonit':'Enter your phone number',
+'Vendndodhja u shtua – shoferi e sheh në hartë.':'Location added – the driver will see it on the map.',
+'Lokacioni nuk u mor. Lejoje lokacionin dhe provo prapë, ose shkruaj adresën e plotë më lart.':"Couldn't get your location. Allow location access and try again, or type your full address above.",
+'Ky telefon nuk e jep lokacionin. Shkruaj adresën e plotë më lart.':"This phone can't share its location. Type your full address above.",
+'Transporti: falas deri 5 km · +1€ për çdo km shtesë':'Delivery: free up to 5 km · +1€ per extra km','Ekstra:':'Extras:',
+'Shënim, p.sh. pa kaçkavall, pa kërpudha':'Note, e.g. no cheese, no mushrooms','Rruga, nr. i shtëpisë, fshati':'Street, house no., village','Hiq një':'Remove one','Shto një':'Add one',
+'Navigimi':'Navigation','Pse Proper Pizza':'Why Proper Pizza','Kategoritë':'Categories','Pica Proper':'Proper pizza',
+'Salca dhe susami duke u shtruar në brumë':'Sauce and sesame being spread on the dough','Pica duke u pjekur në furrë':'Pizza baking in the oven','Pica e gatshme në kutinë e Proper Pizza':'Finished pizza in a Proper Pizza box',
+'Espresso Lavazza duke u derdhur në filxhan':'Lavazza espresso pouring into a cup','Shoqëria ndan një pica Proper':'Friends sharing a Proper pizza','Pica 60 cm në dërrasë druri':'60 cm pizza on a wooden board',
+'Dërgesa e Proper Pizza deri në 24:00 çdo ditë':'Proper Pizza delivery until 24:00 every day','Pica në kutinë e Proper Pizza':'Pizza in a Proper Pizza box','Ti porosit, ne ta sjellim – dërgesa e Proper Pizza':'You order, we deliver – Proper Pizza delivery',
+'Djathë ekstra':'Extra cheese','Suxhuk':'Sujuk','Kërpudha':'Mushrooms','Vezë':'Egg','Ullinj':'Olives'
+};
+var PAT=[
+[/^Shto (.+) · (\d+ cm) · (.+)$/,'Add $1 · $2 · $3'],[/^(\d+) artikull · (.+)$/,'$1 item · $2'],[/^(\d+) artikuj · (.+)$/,'$1 items · $2'],
+[/^· Shiko porosinë & adresën$/,'· View order & address'],[/^· Mbyll$/,'· Close'],[/^(.+) \/ copë$/,'$1 each'],
+[/^Transporti \((.+) km\): Falas$/,'Delivery ($1 km): Free'],[/^Transporti \((.+) km\): (.+)$/,'Delivery ($1 km): $2'],
+[/^\+ (Djathë ekstra|Suxhuk|Përshutë|Kërpudha|Vezë|Ullinj) (.+)$/,function(m,a,b){return '+ '+(DICT[a]||a)+' '+b}],
+[/^(\d+ cm) – (.+)$/,function(m,a,b){return a+' – '+(DICT[b]||b)}],[/^Shto (.+)$/,'Add $1'],[/^Shënim për (.+)$/,'Note for $1']
+];
+function tr1(v){var t=v.trim();if(!t)return v;var o=DICT[t];if(o==null){for(var i=0;i<PAT.length;i++){if(PAT[i][0].test(t)){o=t.replace(PAT[i][0],PAT[i][1]);break}}}return o==null?v:v.replace(t,o)}
+function tr(root){if(!EN||!root)return;var w=document.createTreeWalker(root,4),n;while(n=w.nextNode()){var p=n.parentNode&&n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE')continue;var v=tr1(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
+  root.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(function(e){['placeholder','aria-label','alt'].forEach(function(a){var v=e.getAttribute(a);if(v){var x=tr1(v);if(x!==v)e.setAttribute(a,x)}})})}
+
 var WA='38348733999', I='img/';
 var SIZES=['20 cm','30 cm','40 cm','60 cm'];
 var PIZZAS=[
@@ -306,13 +368,15 @@ function renderCombos(){
     '<div style="display:flex;align-items:center;gap:8px"><img src="'+I+k[2]+'.webp" alt="" width="130" height="130" loading="lazy" style="object-fit:contain"><div><div class="disp" style="font-size:30px">'+k[0]+'</div><div class="desc">'+k[1]+'</div></div></div>'+
     '<div class="row" style="align-items:center"><span><b class="disp" style="font-size:36px;color:var(--orange)">'+k[3]+'€</b> <s style="color:#7D8390">'+k[4]+'€</s></span><button type="button" class="btn btn-o'+(ok?' ok':'')+'" data-c="'+i+'">'+(ok?'U shtua ✓':'+ Shto')+'</button></div></div>'}).join('');
 }
-function renderFeatured(){
+function renderFeatured(){try{renderFeatured_()}finally{tr($('featured'))}}
+function renderFeatured_(){
   $('featured').innerHTML=['Proper','Macho','Nutella'].map(function(n){var p=PIZZAS.filter(function(x){return x[0]===n})[0],key=n+'|'+SIZES[st.size],ok=st.added===key;
     return '<div class="card" style="padding:26px"><img src="'+I+p[2]+'.webp" alt="'+n+'" width="300" height="300" loading="lazy" style="width:82%;align-self:center;aspect-ratio:1;object-fit:contain">'+
     '<div class="row"><span class="disp" style="font-size:34px">'+n+'</span><span style="color:#9CA2AE">nga <b style="color:var(--orange);font-size:20px">'+p[3][0]+'€</b></span></div><div class="desc">'+p[1]+'</div>'+
     '<button type="button" class="btn btn-o'+(ok?' ok':'')+'" data-f="'+n+'">'+(ok?'U shtua ✓':'Shto '+n+' · '+SIZES[st.size]+' · '+p[3][st.size]+'€')+'</button></div>'}).join('');
 }
-function renderMenu(){
+function renderMenu(){try{renderMenu_()}finally{tr($('menyja'))}}
+function renderMenu_(){
   var cats=[['pica','Pica'],['sandwich','Sandwich'],['pije','Pije'],['nxehta','Pijet e nxehta']];
   $('tabs').innerHTML=cats.map(function(c){return '<button type="button" role="tab" aria-selected="'+(c[0]===st.cat)+'" class="'+(c[0]===st.cat?'on':'')+'" data-t="'+c[0]+'">'+c[1]+'</button>'}).join('');
   $('sizes').style.display=st.cat==='pica'?'grid':'none';
@@ -332,7 +396,18 @@ function renderMenu(){
   }
   $('menu').innerHTML=h;
 }
-function renderCart(){
+var SHOP=[42.5759055,20.8879187],FREE_KM=5;
+function airKm(a,b){var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)*Math.sin(dg/2);return 2*R*Math.asin(Math.sqrt(x))}
+function fee(){if(st.km==null)return null;return st.km<=FREE_KM?0:Math.ceil(st.km-FREE_KM)}
+function feeLine(){var f=fee();if(f==null)return 'Transporti: falas deri 5 km · +1€ për çdo km shtesë';return 'Transporti ('+st.km.toFixed(1)+' km): '+(f===0?'Falas':eur(f))}
+function routeKm(){
+  st.km=airKm(SHOP,st.loc)*1.3;renderCart();
+  var url='https://router.project-osrm.org/route/v1/driving/'+SHOP[1]+','+SHOP[0]+';'+st.loc[1]+','+st.loc[0]+'?overview=false';
+  var ctl=window.AbortController?new AbortController():null;var to=setTimeout(function(){if(ctl)ctl.abort()},6000);
+  fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);if(j&&j.routes&&j.routes[0]){st.km=j.routes[0].distance/1000;renderCart()}}).catch(function(){});
+}
+function renderCart(){try{renderCart_()}finally{tr($('cart'))}}
+function renderCart_(){
   var count=0,total=0;
   st.order=st.order.filter(function(k){return st.cart[k]});
   $('citems').innerHTML=st.order.map(function(k){var it=st.cart[k],u=unit(it),t=u*it.qty;count+=it.qty;total+=t;
@@ -341,9 +416,10 @@ function renderCart(){
     if(it.kind!=='drink')s+='<input class="note" type="text" aria-label="Shënim për '+esc(it.name)+'" placeholder="Shënim, p.sh. pa kaçkavall, pa kërpudha" value="'+esc(it.note)+'">';
     if(it.kind==='pizza')s+='<div class="chips"><span style="font-size:13px;font-weight:600;color:#5B616C;align-self:center">Ekstra:</span>'+EXTRAS.map(function(e){var on=it.extras.indexOf(e[0])>-1;return '<button type="button" aria-pressed="'+on+'" class="'+(on?'on':'')+'" data-x="'+e[0]+'">+ '+e[1]+' '+eur(e[2])+'</button>'}).join('')+'</div>';
     return s+'</div>'}).join('');
+  var f=fee();$('feeRow').textContent=feeLine();var grand=total+(f||0);
   $('cart').classList.toggle('show',count>0);
   $('cbox').classList.toggle('open',st.open);
-  $('sum').innerHTML=count+(count===1?' artikull':' artikuj')+' · '+eur(total)+' <span style="color:#5B616C;font-weight:500">· '+(st.open?'Mbyll':'Shiko porosinë &amp; adresën')+'</span>';
+  $('sum').innerHTML=count+(count===1?' artikull':' artikuj')+' · '+eur(grand)+' <span style="color:#5B616C;font-weight:500">· '+(st.open?'Mbyll':'Shiko porosinë &amp; adresën')+'</span>';
   var ls=st.locState,lb=$('locbtn');
   lb.className='locbtn'+(ls==='ok'?' ok':'');
   lb.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'+(ls==='busy'?'Duke e gjetur…':ls==='ok'?'Vendndodhja u shtua ✓':'Përdor vendndodhjen time');
@@ -353,7 +429,7 @@ function renderCart(){
 function waLink(total){
   var lines=st.order.map(function(k){var it=st.cart[k],n=it.note.trim(),ex=it.extras.map(function(id){return EXTRAS.filter(function(x){return x[0]===id})[0][1].toLowerCase()});
     return it.qty+'× '+it.name+(it.size?' ('+it.size+')':'')+' – '+eur(unit(it)*it.qty)+(ex.length?'\n   + '+ex.join(', '):'')+(n?'\n   ↳ '+n:'')});
-  var m='Përshëndetje Proper Pizza! Porosia '+ORDER+'\nEmri: '+$('emri').value.trim()+'\nTel: '+$('telefoni').value.trim()+'\n\n'+lines.join('\n')+'\n\nTotali: '+eur(total)+'\nAdresa: '+$('adresa').value.trim()+(st.loc?'\nLokacioni: https://maps.google.com/?q='+st.loc[0].toFixed(6)+','+st.loc[1].toFixed(6):'');
+  var m='Përshëndetje Proper Pizza! Porosia '+ORDER+(EN?' (klienti flet anglisht 🇬🇧)':'')+'\nEmri: '+$('emri').value.trim()+'\nTel: '+$('telefoni').value.trim()+'\n\n'+lines.join('\n')+'\n\n'+(fee()==null?'Nëntotali: '+eur(total)+'\nTransporti: llogaritet nga stafi (falas deri 5 km, +1€/km)\nTotali pa transport: '+eur(total):'Nëntotali: '+eur(total)+'\n'+feeLine()+'\nTotali: '+eur(total+fee()))+'\nAdresa: '+$('adresa').value.trim()+(st.loc?'\nLokacioni: https://maps.google.com/?q='+st.loc[0].toFixed(6)+','+st.loc[1].toFixed(6):'');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 }
 var gT;
@@ -362,13 +438,14 @@ function locate(){
   if(!navigator.geolocation){st.locState='err';msg.textContent='Ky telefon nuk e jep lokacionin. Shkruaj adresën e plotë më lart.';renderCart();return}
   st.locState='busy';msg.textContent='';renderCart();clearTimeout(gT);
   gT=setTimeout(function(){if(st.locState==='busy'){st.locState='err';msg.textContent='Lokacioni nuk u mor. Lejoje lokacionin dhe provo prapë, ose shkruaj adresën e plotë më lart.';renderCart()}},15000);
-  navigator.geolocation.getCurrentPosition(function(p){clearTimeout(gT);st.loc=[p.coords.latitude,p.coords.longitude];st.locState='ok';msg.textContent='Vendndodhja u shtua – shoferi e sheh në hartë.';renderCart()},
+  navigator.geolocation.getCurrentPosition(function(p){clearTimeout(gT);st.loc=[p.coords.latitude,p.coords.longitude];st.locState='ok';msg.textContent='Vendndodhja u shtua – shoferi e sheh në hartë.';routeKm()},
     function(){clearTimeout(gT);st.locState='err';msg.textContent='Lokacioni nuk u mor. Lejoje lokacionin dhe provo prapë, ose shkruaj adresën e plotë më lart.';renderCart()},
     {enableHighAccuracy:true,timeout:12000});
 }
 function total(){return st.order.reduce(function(a,k){var it=st.cart[k];return a+(it?unit(it)*it.qty:0)},0)}
 function updLink(){var a=$('send').querySelector('a');if(a)a.href=waLink(total())}
-function renderAll(){renderFeatured();renderMenu();renderCart()}
+function trAll(){tr($('combos'));tr($('featured'));tr($('menyja'));tr($('cart'))}
+function renderAll(){renderFeatured();renderMenu();renderCart();trAll()}
 
 document.addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;var d=b.dataset;
@@ -390,6 +467,8 @@ document.addEventListener('input',function(e){
   if(e.target.classList.contains('note')){var k=e.target.closest('.ci').dataset.k;if(st.cart[k])st.cart[k].note=e.target.value;updLink()}
   if(e.target.id==='adresa'||e.target.id==='telefoni'||e.target.id==='emri'){var telOk=$('telefoni').value.replace(/\D/g,'').length>=9,can=telOk&&(!!st.loc||(st.locState==='err'&&$('adresa').value.trim().length>=5)),has=!!$('send').querySelector('a');if(can!==has)renderCart();else updLink()}
 });
+var LL=$('langLink');if(EN){LL.textContent='SQ';LL.href='?lang=sq';LL.setAttribute('aria-label','Shqip')}else{LL.setAttribute('aria-label','English')}
+if(EN){document.documentElement.lang='en';tr(document.body);document.title='Proper Pizza Komoran – Order online'}
 renderAll();
 })();
 </script>
