@@ -490,6 +490,8 @@ function routeKm(){
 }
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 var VS={tel:'',n:0,ok:false};
+function newOid(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';for(var i=0;i<8;i++)o+=c.charAt(Math.floor(Math.random()*c.length));return o}
+var OID=newOid();
 function normTel(t){var d=String(t||'').replace(/\D/g,'');if(d.indexOf('00')===0)d=d.slice(2);if(d.charAt(0)==='0')d='383'+d.slice(1);return d.length>=11?d:''}
 function fetchVula(){var t=normTel($('telefoni').value);if(!t){VS={tel:'',n:0,ok:false};return}if(t===VS.tel)return;VS={tel:t,n:0,ok:false};
   fetch('/api/vula?tel='+t,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(VS.tel!==t)return;VS.n=+j.vula||0;VS.ok=true;renderCart()}).catch(function(){})}
@@ -507,7 +509,11 @@ function renderAgain(){var L=ls('pp-last'),el=$('again');if(!el)return;
   var txt=L.items.map(function(it){return it.qty+'× '+it.name+(it.size?' '+it.size:'')}).join(', ');
   el.innerHTML='<div class="again"><div class="t"><b>Si herën e kaluar? 👋</b><span>'+esc(txt)+'</span></div><button type="button" class="btn btn-o" id="againBtn">Porosit sërish</button></div>';tr(el)}
 function doAgain(){var L=ls('pp-last');if(!L)return;L.items.forEach(function(it){var k=it.name+'|'+(it.size||'');st.cart[k]={name:it.name,size:it.size,price:+it.price,qty:it.qty,kind:it.kind,note:it.note||'',extras:(it.extras||[]).slice()};st.order.push(k)});st.open=true;renderAll()}
-function saveSent(){var items=st.order.map(function(k){var it=st.cart[k];return {name:it.name,size:it.size,price:it.price,qty:it.qty,kind:it.kind,note:it.note,extras:it.extras}});
+function sendOrder(){try{var dd=disc(),tot=0,lines=[];st.order.forEach(function(k){var it=st.cart[k];tot+=it.qty*(+it.price+it.extras.reduce(function(a,id){return a+EXTRAS.filter(function(x){return x[0]===id})[0][2]},0));
+    lines.push(it.qty+'× '+it.name+(it.size?' ('+it.size+')':'')+(it.extras.length?' + '+it.extras.map(function(id){return EXTRAS.filter(function(x){return x[0]===id})[0][1]}).join(', '):'')+(it.note.trim()?' – '+it.note.trim():''))});
+  var f=fee(),body=JSON.stringify({id:OID,nr:ORDER,tel:$('telefoni').value,emri:$('emri').value.trim(),items:lines,pica:pizzasIn(),gift:dd>0,total:eur(tot-dd+(f||0)),mode:st.mode,when:whenTxt(),addr:st.mode==='pick'?'':$('adresa').value.trim()});
+  if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/order',new Blob([body],{type:'text/plain'}))))fetch('/api/order',{method:'POST',body:body,keepalive:true}).catch(function(){})}catch(e){}}
+function saveSent(){sendOrder();var items=st.order.map(function(k){var it=st.cart[k];return {name:it.name,size:it.size,price:it.price,qty:it.qty,kind:it.kind,note:it.note,extras:it.extras}});
   ls('pp-last',{items:items,t:Date.now()});ls('pp-me',{m:st.mode,n:$('emri').value.trim(),t:$('telefoni').value.trim(),a:$('adresa').value.trim()});
   }
 function pad(n){return ('0'+n).slice(-2)}
@@ -545,6 +551,7 @@ function waLink(total){
   var dd=disc(),dl=dd?'\n🎁 1 picë 30 cm falas nga shtëpia (10 vula): −'+eur(dd)+' – kontrolloni te properpizzakomoran.com/vula':'',f=fee();
   var wt=whenTxt();
   var m=(wt?'⏰ PËR ORËN '+wt+' – JO TANI!\n':'')+'Përshëndetje Proper Pizza! Porosia '+ORDER+(EN?' (klienti flet anglisht 🇬🇧)':'')+'\nEmri: '+$('emri').value.trim()+'\nTel: '+$('telefoni').value.trim()+'\n\n'+lines.join('\n')+'\n\nNëntotali: '+eur(total)+dl+'\n'+(st.mode==='pick'?'🏃 MERR VETË te picëria (pa transport)\nTotali: '+eur(total-dd):f==null?'Transporti: llogaritet nga stafi (falas deri 5 km, +1€/km)\nTotali pa transport: '+eur(total-dd):feeLine()+'\nTotali: '+eur(total-dd+f))+(st.mode==='pick'?'':'\nAdresa: '+$('adresa').value.trim())+(st.mode!=='pick'&&st.loc?'\nLokacioni: https://maps.google.com/?q='+st.loc[0].toFixed(6)+','+st.loc[1].toFixed(6):'');
+  m+='\n\n✅ Prano porosinë: https://properpizzakomoran.com/p/?id='+OID;
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 }
 var gT;
@@ -633,7 +640,7 @@ document.addEventListener('input',function(e){if(e.target.id==='telefoni'){clear
 });
 var LL=$('langLink');if(EN){LL.textContent='SQ';LL.href='?lang=sq';LL.setAttribute('aria-label','Shqip')}else{LL.setAttribute('aria-label','English')}
 if(EN){document.documentElement.lang='en';tr(document.body);document.title='Proper Pizza Komoran – Order online'}
-document.addEventListener('click',function(e){if(e.target.closest('#waSend'))saveSent()},true);
+document.addEventListener('click',function(e){if(e.target.closest('#waSend')){saveSent();setTimeout(function(){OID=newOid();renderCart()},1500)}},true);
 (function(){var me=ls('pp-me');if(me){if(me.m)st.mode=me.m;if(me.n)$('emri').value=me.n;if(me.t){$('telefoni').value=me.t;setTimeout(fetchVula,50)}if(me.a)$('adresa').value=me.a}})();
 renderAll();
 })();

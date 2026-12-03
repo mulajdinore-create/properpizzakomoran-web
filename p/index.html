@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prano porosinë – Proper Pizza</title>
+<meta name="theme-color" content="#0C0E12">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0E12;--card:#14171C;--line:#22262E;--text:#F5F5F2;--muted:#A9AEB9;--orange:#F28322;--blue:#66CCF2;--green:#1FA855;--violet:#8B6CF0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;gap:12px}.top img{width:46px;height:46px}
+.disp{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.muted{color:var(--muted);font-size:14px}
+.it{font-size:16px;line-height:1.45}
+.tag{display:inline-block;border-radius:10px;padding:6px 10px;font-weight:800;font-size:15px}
+.y{background:#FFD54A;color:#1A1300}.gr{background:#1FA855;color:#fff}.vi{background:var(--violet);color:#fff}.re{background:#3A1416;color:#FF9C9F}
+input{width:100%;padding:16px;border-radius:14px;border:1px solid #2A2F38;background:#0F1216;color:var(--text);font:700 28px Inter,sans-serif;letter-spacing:.4em;text-align:center}
+input:focus{outline:2px solid var(--blue);border-color:transparent}
+.btn{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;border:none;font:800 19px Inter,sans-serif;cursor:pointer;background:var(--green);color:#fff;width:100%}
+.btn:disabled{opacity:.4}
+.msg{font-weight:700;font-size:15px;border-radius:12px;padding:12px}
+.ok{background:#123321;color:#7BE3A6}.err{background:#3A1416;color:#FF9C9F}
+.big{font-size:22px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="/img/logo.webp" alt=""><div><div class="disp" style="font-size:30px">Prano porosinë</div><div class="muted">Proper Pizza · për stafin</div></div></div>
+  <div id="box" class="card"><div class="muted">Duke ngarkuar…</div></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},id=(new URLSearchParams(location.search).get('id')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tm(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function pretty(d){return d&&d.indexOf('383')===0?'0'+d.slice(3,5)+' '+d.slice(5,8)+' '+d.slice(8):(d?'+'+d:'—')}
+function dots(n){var h='<div style="display:flex;gap:4px">';for(var i=0;i<10;i++)h+='<i style="width:18px;height:18px;border-radius:50%;border:2px solid #8B6CF0;'+(i<n?'background:#8B6CF0':'')+'"></i>';return h+'</div>'}
+function done(o,vula){return '<div class="msg ok"><div class="big">✅ Pranuar nga '+esc(o.by)+' në '+tm(o.at)+'</div>'+
+  (o.tel?'<div style="margin-top:6px">'+(o.redeemed?'🎁 Pica falas u regjistrua (−10 vula). ':'')+'+'+o.added+' vula · '+esc(o.emri||'klienti')+' tani ka <b>'+vula+'/10</b></div>':'')+'</div>'}
+function show(j){var o=j.o,h='';
+  h+='<div style="display:flex;justify-content:space-between;gap:10px"><div><div class="big">'+esc(o.emri||'Pa emër')+'</div><div class="muted">'+pretty(o.tel)+' · '+esc(o.nr)+' · dërguar '+tm(o.t)+'</div></div><div class="big" style="color:var(--orange)">'+esc(o.total)+'</div></div>';
+  if(o.when)h+='<div><span class="tag y">⏰ Për orën '+esc(o.when)+'</span></div>';
+  h+='<div><span class="tag '+(o.mode==='pick'?'gr">🏃 Merr vetë':'y" style="background:#66CCF2;color:#0C1A22">🛵 Dërgesë')+'</span></div>';
+  if(o.addr)h+='<div class="muted">📍 '+esc(o.addr)+'</div>';
+  h+='<div class="it">'+o.items.map(esc).join('<br>')+'</div>';
+  if(o.tel)h+='<div class="muted">Vulat e klientit tani: <b style="color:#fff">'+j.vula+'/10</b>'+dots(Math.min(j.vula,10))+'</div>';
+  if(o.gift)h+=(j.vula>=10||o.redeemed)?'<div class="tag vi">🎁 Kërkon 1 picë 30 cm falas – ka 10 vula ✓</div>':'<div class="msg err">⚠️ Kërkon picë falas, por ka vetëm '+j.vula+' vula! Pica NUK është falas – lajmëroje klientin për çmimin e plotë.</div>';
+  if(o.status==='accepted')h+=done(o,j.vula);
+  else h+='<label for="code" class="muted" style="font-weight:700">Kodi yt (4 shifra)</label><input id="code" inputmode="numeric" type="password" maxlength="8" autocomplete="off"><button class="btn" id="go">✅ Prano porosinë</button><div id="m"></div>';
+  $('box').innerHTML=h;
+  if(o.status!=='accepted'){$('code').focus();$('code').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+    $('go').onclick=function(){var b=this;b.disabled=true;
+      fetch('/api/accept',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id,code:$('code').value})}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
+        if(a[0]){show({o:a[1].o,vula:a[1].vula})}else if(a[1].o){show({o:a[1].o,vula:j.vula})}else{$('m').innerHTML='<div class="msg err">'+esc(a[1].error||'Gabim')+'</div>';b.disabled=false;$('code').value='';$('code').focus()}
+      }).catch(function(){$('m').innerHTML='<div class="msg err">Pa internet. Provo prapë.</div>';b.disabled=false})}}}
+if(!id){$('box').innerHTML='<div class="msg err">Linku nuk është i plotë.</div>';return}
+fetch('/api/order?id='+id,{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
+  if(!a[0]){$('box').innerHTML='<div class="msg err">Porosia nuk u gjet në sistem. Shtoji vulat me dorë te <a href="/vula/" style="color:#fff">/vula</a>.</div>';return}
+  show(a[1])}).catch(function(){$('box').innerHTML='<div class="msg err">Pa internet. Rifresko faqen.</div>'});
+})();
+</script>
+</body>
+</html>

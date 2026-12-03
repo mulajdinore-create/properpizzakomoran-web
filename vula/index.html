@@ -82,12 +82,24 @@ input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparen
       <input id="q" placeholder="Kërko emër ose numër…">
       <div class="cl" id="list"></div>
     </div>
+    <div class="card">
+      <div style="font-weight:700;font-size:18px">Kamarierët</div>
+      <div class="st">Secili kamarier ka kodin e vet me 4 shifra. Me të e pranon porosinë nga linku që vjen në WhatsApp – vulat shtohen vetë.</div>
+      <div class="cl" id="wl"></div>
+      <div class="row"><div><label for="wn">Emri</label><input id="wn" placeholder="p.sh. Arta"></div><div><label for="wc">Kodi (4 shifra)</label><input id="wc" inputmode="numeric" maxlength="4" placeholder="1234"></div></div>
+      <button class="btn o" id="wAdd">Shto kamarierin</button>
+      <div class="msg" id="wMsg"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="align-items:center"><div style="font-weight:700;font-size:18px;flex:2">Porositë e fundit</div><button class="btn d" id="oRe" style="flex:0 0 auto;min-height:40px">↻</button></div>
+      <div class="cl" id="ol"></div>
+    </div>
     <button class="btn d" id="logout">Dil</button>
   </div>
 </div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},PIN='',ALL=[],N=1,giftReq=false;
+var $=function(i){return document.getElementById(i)},load,PIN='',ALL=[],N=1,giftReq=false;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function norm(t){var d=String(t||'').replace(/\D/g,'');if(d.indexOf('00')===0)d=d.slice(2);if(d.charAt(0)==='0')d='383'+d.slice(1);return d.length>=8?d:''}
 function pretty(d){return d.indexOf('383')===0?'0'+d.slice(3,5)+' '+d.slice(5,8)+' '+d.slice(8):'+'+d}
@@ -143,6 +155,13 @@ $('giftGo').onclick=function(){if(!confirm('Konfirmo: klienti merr 1 picë 30 cm
 $('list').onclick=function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.a)api({action:'add',tel:b.dataset.t,n:+b.dataset.a}).then(function(j){upsert(j.c)}).catch(function(er){alert(er.message)});
   if(b.dataset.g){if(!confirm('Klienti merr 1 picë 30 cm falas (−10 vula)?'))return;api({action:'redeem',tel:b.dataset.g}).then(function(j){upsert(j.c)}).catch(function(er){alert(er.message)})}};
+function tm(t){var d=new Date(t);return d.getDate()+'.'+(d.getMonth()+1)+'. '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function loadW(){api({action:'waiters'}).then(function(j){$('wl').innerHTML=j.list.map(function(w){return '<div class="c" style="flex-direction:row;align-items:center;justify-content:space-between"><div class="n">👤 '+esc(w.emri)+'</div><button class="btn d" style="min-height:40px;flex:0 0 auto" data-wd="'+w.k+'">Fshi</button></div>'}).join('')||'<div class="st">Ende asnjë kamarier.</div>'})}
+function loadO(){api({action:'orders'}).then(function(j){$('ol').innerHTML=j.list.slice(0,40).map(function(o){return '<a class="c" style="text-decoration:none;color:inherit" href="/p/?id='+o.id+'"><div class="h"><div><div class="n">'+esc(o.emri||'Pa emër')+(o.gift?' 🎁':'')+'</div><div class="t">'+tm(o.t)+' · '+esc(o.total)+' · '+o.pica+' pica</div></div><div class="vv" style="font-size:15px">'+(o.status==='accepted'?'✅ '+esc(o.by):'⏳ Pa pranuar')+'</div></div></a>'}).join('')||'<div class="st">Ende asnjë porosi nga faqja.</div>'})}
+$('wAdd').onclick=function(){api({action:'waiterAdd',emri:$('wn').value,code:$('wc').value}).then(function(){msg('wMsg','✓ U shtua. Kodi: '+$('wc').value+' – jepja vetëm atij.',true);$('wn').value='';$('wc').value='';loadW()}).catch(function(e){msg('wMsg',e.message,false)})};
+$('wl').onclick=function(e){var b=e.target.closest('[data-wd]');if(!b||!confirm('Fshi këtë kamarier?'))return;api({action:'waiterDel',k:b.dataset.wd}).then(loadW)};
+$('oRe').onclick=loadO;
+var _load=load;load=function(){loadW();loadO();return _load()};
 start();
 })();
 </script>

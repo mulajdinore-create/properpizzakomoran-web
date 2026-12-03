@@ -41,6 +41,65 @@ export class Vula extends DurableObject {
       return J({ vula: c ? c.vula : 0 });
     }
 
+    // Porosia nga faqja (pa vula – vulat jepen vetëm kur kamarieri e pranon)
+    if (url.pathname === "/api/order" && req.method === "POST") {
+      let o;
+      try { o = JSON.parse(await req.text()); } catch { return J({ error: "bad json" }, 400); }
+      const id = String(o.id || "");
+      if (!/^[A-Z0-9]{8}$/.test(id)) return J({ error: "id" }, 400);
+      if (await S.get("o:" + id)) return J({ ok: true });
+      const tel = normTel(o.tel);
+      const clean = (x, n) => String(x == null ? "" : x).slice(0, n);
+      const rec = {
+        id, tel, emri: clean(o.emri, 80), nr: clean(o.nr, 20),
+        items: (Array.isArray(o.items) ? o.items : []).slice(0, 40).map((x) => clean(x, 160)),
+        pica: Math.max(0, Math.min(40, parseInt(o.pica, 10) || 0)),
+        gift: !!o.gift, total: clean(o.total, 20), mode: o.mode === "pick" ? "pick" : "del",
+        when: clean(o.when, 40), addr: clean(o.addr, 200),
+        status: "pending", t: Date.now(),
+      };
+      await S.put("o:" + id, rec);
+      return J({ ok: true });
+    }
+    if (url.pathname === "/api/order" && req.method === "GET") {
+      const o = await S.get("o:" + String(url.searchParams.get("id") || ""));
+      if (!o) return J({ error: "Porosia nuk u gjet" }, 404);
+      const c = o.tel ? await S.get("c:" + o.tel) : null;
+      return J({ o, vula: c ? c.vula : 0 });
+    }
+    if (url.pathname === "/api/accept" && req.method === "POST") {
+      let b;
+      try { b = await req.json(); } catch { return J({ error: "bad json" }, 400); }
+      const lock = (await S.get("lockw")) || { n: 0, until: 0 };
+      if (lock.until > Date.now()) return J({ error: "Shumë prova. Provo pas 10 minutash." }, 429);
+      const code = String(b.code || "").trim();
+      let w = /^\d{4}$/.test(code) ? await S.get("w:" + (await sha("w" + code))) : null;
+      if (!w && (await S.get("pin")) === (await sha(code))) w = { emri: "Admin" };
+      if (!w) {
+        lock.n++;
+        if (lock.n >= 10) { lock.n = 0; lock.until = Date.now() + 10 * 60 * 1000; }
+        await S.put("lockw", lock);
+        return J({ error: "Kodi i gabuar" }, 401);
+      }
+      if (lock.n) await S.put("lockw", { n: 0, until: 0 });
+      const o = await S.get("o:" + String(b.id || ""));
+      if (!o) return J({ error: "Porosia nuk u gjet" }, 404);
+      if (o.status !== "pending") return J({ error: "Kjo porosi është pranuar tashmë nga " + o.by, o }, 409);
+      let c = null, added = 0, redeemed = false;
+      if (o.tel) {
+        c = (await S.get("c:" + o.tel)) || { tel: o.tel, emri: "", vula: 0, pica: 0, dhurata: 0, first: Date.now(), last: 0 };
+        if (o.emri) c.emri = o.emri;
+        if (o.gift && c.vula >= 10) { c.vula -= 10; c.dhurata++; redeemed = true; }
+        added = Math.max(0, o.pica - (o.gift ? 1 : 0));
+        c.vula += added; c.pica += added; c.last = Date.now();
+        c.ord = [o.id].concat(c.ord || []).slice(0, 30);
+        await S.put("c:" + o.tel, c);
+      }
+      o.status = "accepted"; o.by = w.emri; o.at = Date.now(); o.added = added; o.redeemed = redeemed;
+      await S.put("o:" + o.id, o);
+      return J({ ok: true, o, vula: c ? c.vula : 0 });
+    }
+
     if (url.pathname !== "/api/admin" || req.method !== "POST") return J({ error: "not found" }, 404);
 
     let b;
@@ -70,6 +129,28 @@ export class Vula extends DurableObject {
     if (lock.n) await S.put("lock", { n: 0, until: 0 });
 
     if (b.action === "login") return J({ ok: true });
+
+    if (b.action === "waiters") {
+      const m = await S.list({ prefix: "w:" });
+      return J({ list: [...m.entries()].map(([k, v]) => ({ k: k.slice(2), emri: v.emri })) });
+    }
+    if (b.action === "waiterAdd") {
+      const emri = String(b.emri || "").trim().slice(0, 40), code = String(b.code || "").trim();
+      if (!emri || !/^\d{4}$/.test(code)) return J({ error: "Shkruaj emrin dhe një kod me 4 shifra" }, 400);
+      const k = "w:" + (await sha("w" + code));
+      if (await S.get(k)) return J({ error: "Ky kod e ka dikush tjetër – zgjidh një tjetër" }, 400);
+      await S.put(k, { emri });
+      return J({ ok: true });
+    }
+    if (b.action === "waiterDel") {
+      await S.delete("w:" + String(b.k || ""));
+      return J({ ok: true });
+    }
+    if (b.action === "orders") {
+      const m = await S.list({ prefix: "o:" });
+      const all = [...m.values()].sort((a, z) => z.t - a.t).slice(0, 100);
+      return J({ list: all });
+    }
 
     if (b.action === "list") {
       const m = await S.list({ prefix: "c:" });
