@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulat – Proper Pizza</title>
+<meta name="theme-color" content="#0C0E12">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0E12;--card:#14171C;--line:#22262E;--text:#F5F5F2;--muted:#A9AEB9;--orange:#F28322;--blue:#66CCF2;--green:#1FA855;--violet:#8B6CF0;--red:#E5484D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:12px}.top img{width:46px;height:46px}
+.disp{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label{font-weight:700;font-size:14px;color:var(--muted)}
+input,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2A2F38;background:#0F1216;color:var(--text);font:500 16px Inter,sans-serif}
+textarea{min-height:90px;resize:vertical;font-size:14px}
+input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 14px;border-radius:14px;border:none;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;color:inherit}
+.o{background:var(--orange);color:#160E05}.g{background:var(--green);color:#fff}.v{background:var(--violet);color:#fff}.d{background:#222730;color:var(--text)}
+.btn:disabled{opacity:.35;cursor:default}
+.step{display:flex;align-items:center;gap:10px}.step button{width:52px;height:52px;border-radius:14px;border:none;background:#222730;color:var(--text);font:800 22px Inter;cursor:pointer}
+.step b{font-size:28px;min-width:44px;text-align:center}
+.msg{font-size:15px;font-weight:600;border-radius:12px;padding:10px 12px;display:none}
+.msg.ok{display:block;background:#123321;color:#7BE3A6}.msg.err{display:block;background:#3A1416;color:#FF9C9F}
+.st{font-size:15px;color:var(--muted)}.st b{color:var(--text)}
+.dots{display:flex;gap:4px;margin-top:6px}.dots i{width:20px;height:20px;border-radius:50%;border:2px solid var(--violet)}.dots i.on{background:var(--violet)}
+.cl{display:flex;flex-direction:column;gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.c.gift{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet) inset}
+.c .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.c .n{font-weight:700;font-size:16px}.c .t{font-size:14px;color:var(--muted)}
+.c .vv{font-weight:800;font-size:20px;white-space:nowrap}
+.c .a{display:flex;gap:8px}.c .a .btn{min-height:44px;font-size:15px;flex:1}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="/img/logo.webp" alt="" onerror="this.style.display='none'"><div><div class="disp" style="font-size:30px">Kartela e vulave</div><div class="st">Proper Pizza · vetëm për stafin</div></div></div>
+
+  <!-- Aktivizimi (vetëm herën e parë) -->
+  <div class="card hide" id="setup">
+    <div style="font-weight:700;font-size:18px">Aktivizo kartelën</div>
+    <div class="st">Herën e parë: shkruaj kodin e aktivizimit dhe zgjidh një PIN (4–8 shifra) për stafin.</div>
+    <div><label for="scode">Kodi i aktivizimit</label><input id="scode" autocomplete="off" autocapitalize="characters"></div>
+    <div><label for="spin">PIN-i i ri</label><input id="spin" inputmode="numeric" type="password" autocomplete="new-password"></div>
+    <button class="btn o" id="setupGo">Aktivizo</button>
+    <div class="msg" id="setupMsg"></div>
+  </div>
+
+  <!-- Hyrja -->
+  <div class="card hide" id="login">
+    <div><label for="pin">PIN-i i stafit</label><input id="pin" inputmode="numeric" type="password" autocomplete="current-password"></div>
+    <button class="btn o" id="loginGo">Hyr</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <div id="app" class="hide" style="display:flex;flex-direction:column;gap:16px">
+    <div class="card">
+      <div style="font-weight:700;font-size:18px">Shto vula për një porosi</div>
+      <div><label for="paste">Ngjit porosinë nga WhatsApp (opsionale – plotëson vetë)</label><textarea id="paste" placeholder="Ngjit këtu mesazhin e porosisë…"></textarea></div>
+      <div class="row">
+        <div><label for="tel">Telefoni</label><input id="tel" inputmode="tel" placeholder="044 123 456"></div>
+        <div><label for="emri">Emri dhe mbiemri</label><input id="emri" placeholder="Emri Mbiemri"></div>
+      </div>
+      <div class="st" id="who"></div>
+      <div><label>Vula (1 për çdo picë)</label>
+        <div class="step"><button type="button" id="minus" aria-label="Më pak">−</button><b id="nv">1</b><button type="button" id="plus" aria-label="Më shumë">+</button></div></div>
+      <button class="btn g" id="addGo">Shto vulat</button>
+      <button class="btn v hide" id="giftGo">🎁 Dhurata u përdor (−10 vula)</button>
+      <div class="msg" id="addMsg"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="align-items:center"><div style="font-weight:700;font-size:18px;flex:2">Klientët <span class="st" id="cnt"></span></div><button class="btn d" id="reload" style="flex:0 0 auto;min-height:40px">↻</button></div>
+      <input id="q" placeholder="Kërko emër ose numër…">
+      <div class="cl" id="list"></div>
+    </div>
+    <button class="btn d" id="logout">Dil</button>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},PIN='',ALL=[],N=1,giftReq=false;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(t){var d=String(t||'').replace(/\D/g,'');if(d.indexOf('00')===0)d=d.slice(2);if(d.charAt(0)==='0')d='383'+d.slice(1);return d.length>=8?d:''}
+function pretty(d){return d.indexOf('383')===0?'0'+d.slice(3,5)+' '+d.slice(5,8)+' '+d.slice(8):'+'+d}
+function api(body){body.pin=PIN;return fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Gabim');return j})})}
+function show(id){['setup','login','app'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+function msg(id,t,ok){var m=$(id);m.textContent=t;m.className='msg '+(ok?'ok':'err')}
+function dots(n){var c=Math.min(n,10),h='<div class="dots">';for(var i=0;i<10;i++)h+='<i class="'+(i<c?'on':'')+'"></i>';return h+'</div>'}
+function setN(n){N=Math.max(1,Math.min(20,n));$('nv').textContent=N}
+
+function find(tel){var t=norm(tel);for(var i=0;i<ALL.length;i++)if(ALL[i].tel===t)return ALL[i];return null}
+function who(){var c=find($('tel').value),w=$('who');
+  if(!norm($('tel').value)){w.innerHTML='';$('giftGo').classList.add('hide');return}
+  if(!c){w.innerHTML='Klient i ri – fillon me 0 vula.';$('giftGo').classList.add('hide');return}
+  if(!$('emri').value&&c.emri)$('emri').value=c.emri;
+  w.innerHTML='<b>'+esc(c.emri||'Pa emër')+'</b> ka <b>'+c.vula+'/10</b> vula · '+c.pica+' pica gjithsej'+(c.dhurata?' · '+c.dhurata+' dhurata':'')+dots(c.vula)+
+    (c.vula>=10?'<div style="margin-top:8px;color:#C9B8FF;font-weight:700">🎁 Ka të drejtë për 1 picë 30 cm falas.</div>':(giftReq?'<div style="margin-top:8px;color:#FF9C9F;font-weight:700">⚠️ Porosia kërkon picë falas, por klienti ka vetëm '+c.vula+' vula!</div>':''));
+  $('giftGo').classList.toggle('hide',c.vula<10)}
+function render(){var q=$('q').value.toLowerCase().trim(),qd=q.replace(/\D/g,'');
+  var L=ALL.filter(function(c){return !q||(c.emri||'').toLowerCase().indexOf(q)>-1||(qd&&(c.tel.indexOf(qd)>-1||c.tel.indexOf('383'+qd.replace(/^0/,''))>-1))});
+  $('cnt').textContent='('+ALL.length+')';
+  $('list').innerHTML=L.slice(0,200).map(function(c){var d=new Date(c.last||c.first);
+    return '<div class="c'+(c.vula>=10?' gift':'')+'"><div class="h"><div><div class="n">'+esc(c.emri||'Pa emër')+(c.vula>=10?' 🎁':'')+'</div><div class="t">'+pretty(c.tel)+' · '+c.pica+' pica · e fundit '+d.getDate()+'.'+(d.getMonth()+1)+'.</div></div><div class="vv">'+c.vula+'/10</div></div>'+dots(c.vula)+
+      '<div class="a"><button class="btn d" data-a="-1" data-t="'+c.tel+'">−1</button><button class="btn d" data-a="1" data-t="'+c.tel+'">+1</button>'+(c.vula>=10?'<button class="btn v" data-g="'+c.tel+'">🎁 Dhurata</button>':'')+'<a class="btn d" href="https://wa.me/'+c.tel+'" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a></div></div>'}).join('')||'<div class="st">Asnjë klient.</div>';
+  who()}
+function load(){return api({action:'list'}).then(function(j){ALL=j.list||[];render()})}
+function upsert(c){for(var i=0;i<ALL.length;i++)if(ALL[i].tel===c.tel){ALL.splice(i,1);break}ALL.unshift(c);render()}
+
+function start(){try{PIN=sessionStorage.getItem('pp-pin')||localStorage.getItem('pp-pin')||''}catch(e){}
+  fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:'{"action":"status"}'}).then(function(r){return r.json()}).then(function(j){
+    if(!j.hasPin){show('setup');return}
+    if(!PIN){show('login');return}
+    api({action:'login'}).then(function(){show('app');load()}).catch(function(){PIN='';show('login')})
+  }).catch(function(){show('login');msg('loginMsg','Nuk lidhet me serverin. Provo prapë.',false)})}
+
+$('setupGo').onclick=function(){var p=$('spin').value.trim();api({action:'setup',code:$('scode').value,newpin:p}).then(function(){PIN=p;try{localStorage.setItem('pp-pin',p)}catch(e){}show('app');load()}).catch(function(e){msg('setupMsg',e.message,false)})};
+$('loginGo').onclick=function(){PIN=$('pin').value.trim();api({action:'login'}).then(function(){try{localStorage.setItem('pp-pin',PIN)}catch(e){}show('app');load()}).catch(function(e){msg('loginMsg',e.message,false)})};
+$('pin').onkeydown=function(e){if(e.key==='Enter')$('loginGo').click()};
+$('logout').onclick=function(){try{localStorage.removeItem('pp-pin')}catch(e){}PIN='';show('login')};
+$('minus').onclick=function(){setN(N-1)};$('plus').onclick=function(){setN(N+1)};
+$('tel').oninput=who;$('q').oninput=render;$('reload').onclick=load;
+
+$('paste').oninput=function(){var t=$('paste').value;
+  var e=t.match(/Emri:\s*(.+)/i);if(e)$('emri').value=e[1].trim();
+  var p=t.match(/Tel:[ \t]*([+\d][\d \-]{6,})/i);if(p)$('tel').value=p[1].trim();
+  var n=0;t.split('\n').forEach(function(l){var m=l.match(/^\s*(\d+)×.*\((20|30|40|60) cm\)/);if(m)n+=+m[1]});
+  giftReq=/🎁/.test(t);if(giftReq&&n)n-=1;if(n)setN(n);who()};
+
+$('addGo').onclick=function(){var b=this;b.disabled=true;
+  api({action:'add',tel:$('tel').value,emri:$('emri').value,n:N}).then(function(j){upsert(j.c);msg('addMsg','✓ U shtuan '+N+' vula. '+(j.c.emri||'')+' tani ka '+j.c.vula+'/10.',true);$('paste').value='';giftReq=false;setN(1)})
+  .catch(function(e){msg('addMsg',e.message,false)}).then(function(){b.disabled=false})};
+$('giftGo').onclick=function(){if(!confirm('Konfirmo: klienti merr 1 picë 30 cm falas dhe i hiqen 10 vula?'))return;
+  api({action:'redeem',tel:$('tel').value,emri:$('emri').value}).then(function(j){upsert(j.c);msg('addMsg','🎁 Dhurata u regjistrua. Tani ka '+j.c.vula+'/10 vula.',true)}).catch(function(e){msg('addMsg',e.message,false)})};
+$('list').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a)api({action:'add',tel:b.dataset.t,n:+b.dataset.a}).then(function(j){upsert(j.c)}).catch(function(er){alert(er.message)});
+  if(b.dataset.g){if(!confirm('Klienti merr 1 picë 30 cm falas (−10 vula)?'))return;api({action:'redeem',tel:b.dataset.g}).then(function(j){upsert(j.c)}).catch(function(er){alert(er.message)})}};
+start();
+})();
+</script>
+</body>
+</html>

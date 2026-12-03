@@ -1,0 +1,8 @@
+{
+  "name": "properpizzakomoran-web",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "VULA", "class_name": "Vula" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Vula"] }]
+}
