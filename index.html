@@ -117,6 +117,7 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 }
 #ups{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;padding:12px}
 #ups.show{display:flex}
+#hh{position:fixed;inset:0;z-index:81;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:12px}#hh.show{display:flex}
 #jsh{position:fixed;inset:0;z-index:81;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:12px}#jsh.show{display:flex}
 .upbox{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--text);color:var(--bg);border-radius:22px;padding:22px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:up .25s ease both}
 .upgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 16px}
@@ -126,6 +127,17 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 .again{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:linear-gradient(120deg,#2A1A0B,#1A1E25);border:1px solid var(--orange);border-radius:18px;padding:16px 18px;margin-bottom:22px}
 .again .t{flex:1 1 240px}.again .t b{display:block;font-size:17px}.again .t span{font-size:14px;color:#B8BDC7}
 .chips button.more{background:none;border:1px dashed #9CA2AE;color:#4A4F59}
+.hhb{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:18px;padding:14px 16px;border-radius:18px;border:1px dashed var(--orange);background:linear-gradient(120deg,#2A1A0B,#15181E);color:var(--text);cursor:pointer;text-align:left;font:inherit}
+.hhb b{display:block;font-size:18px}.hhb span{font-size:14px;color:#B8BDC7}
+.hhpv{position:relative;width:150px;height:150px;margin:14px auto 6px}
+.hhpv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hhpv .r{clip-path:inset(0 0 0 50%)}.hhpv .l{clip-path:inset(0 50% 0 0)}
+.hhpv:after{content:'';position:absolute;left:50%;top:4%;bottom:4%;width:3px;margin-left:-1.5px;background:#fff;border-radius:2px}
+.hhh{font-weight:800;font-size:14px;margin:12px 0 6px;color:#0C0E12}
+.hhrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.hhrow button,.hhsz button{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #CFCFC8;background:#fff;font:600 14px Inter,sans-serif;color:#0C0E12;cursor:pointer}
+.hhrow button.on,.hhsz button.on{background:var(--orange);border-color:var(--orange);color:#160E05}
+.hhsz{display:flex;gap:6px}
 .mode{display:flex;gap:6px;margin-top:12px;background:#E9E7E0;border-radius:14px;padding:4px}
 .mode button{flex:1;min-height:46px;border:none;border-radius:11px;background:none;font:700 14px Inter,sans-serif;color:#4A4F59;cursor:pointer}
 .mode button.on{background:#fff;color:#0C0E12;box-shadow:0 2px 8px rgba(0,0,0,.12)}
@@ -297,6 +309,10 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 <div class="jrow" id="jrow"></div>
 <button type="button" class="btn btn-o" id="jshGo" style="width:100%">Gati ✓</button>
 </div></div>
+<div id="hh" role="dialog" aria-modal="true" aria-labelledby="hhT"><div class="upbox">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="disp" id="hhT" style="font-size:34px">Gjysmë-gjysmë</div><div style="font-size:15px;color:#5B616C;margin-top:4px">Dy shije në një picë · paguan shijen më të shtrenjtë</div></div><button type="button" class="q" id="hhX" aria-label="Mbyll">✕</button></div>
+<div id="hhBody"></div>
+</div></div>
 <div id="cart" aria-live="polite"><div class="cbox" id="cbox">
 <div class="cpanel">
 <div style="font-weight:800;font-size:18px;padding-bottom:4px">Porosia jote</div>
@@ -344,7 +360,7 @@ var DICT={
 'Sos domatesh, djathë, suxhuk, sos loca':'Tomato sauce, cheese, sujuk, loca sauce','Sos domatesh, djathë, suxhuk, sos BBQ':'Tomato sauce, cheese, sujuk, BBQ sauce',
 'Sos, djathë, kërpudha':'Sauce, cheese, mushrooms','Sos, djathë, domate, speca, misër':'Sauce, cheese, tomato, peppers, corn','Nutella, dredhëza, banane':'Nutella, strawberries, banana',
 'Vegjetariane':'Vegetarian','Përshutë':'Ham','Proshutë, suxhuk, djathë':'Ham, sujuk, cheese','Proshutë, djathë':'Ham, cheese','Suxhuk, djathë':'Sujuk, cheese','Tuna, djathë':'Tuna, cheese',
-'Ujë natyral 0.25L':'Still water 0.25L','Ujë natyral 1L':'Still water 1L','Ujë mineral 0.25L':'Sparkling water 0.25L','Ujë mineral 1L':'Sparkling water 1L','Lëngje të ndryshme':'Assorted juices','Rrush':'Grape','Lëng Natural – Rrush':'Natural juice – Grape','Mollë':'Apple','Lëng Natural – Mollë':'Natural juice – Apple','Pjeshkë & mollë':'Peach & apple','Lëng Natural – Pjeshkë & mollë':'Natural juice – Peach & apple','Karotë, mollë & portokall':'Carrot, apple & orange','Lëng Natural – Karotë, mollë & portokall':'Natural juice – Carrot, apple & orange','Vishnje':'Sour cherry','Lëng Natural – Vishnje':'Natural juice – Sour cherry','Luleshtrydhe & mollë':'Strawberry & apple','Lëng Natural – Luleshtrydhe & mollë':'Natural juice – Strawberry & apple','Portokall':'Orange','Lëng Natural – Portokall':'Natural juice – Orange','Multivitaminë':'Multivitamin','Lëng Natural – Multivitaminë':'Natural juice – Multivitamin','Boronicë & mollë':'Blueberry & apple','Lëng Natural – Boronicë & mollë':'Natural juice – Blueberry & apple','🛵 Dërgesë në shtëpi':'🛵 Home delivery','🏃 Vij e marr vetë':'🏃 I\'ll pick it up','Merre te Proper Pizza, Rruga Pejë – Prishtinë, Komoran. Pa transport. Ju lajmërojmë kur të jetë gati.':'Pick it up at Proper Pizza, Rruga Pejë – Prishtinë, Komoran. No delivery fee. We\'ll let you know when it\'s ready.','Të tjera ▾':'More ▾','Më pak ▴':'Less ▴','Si herën e kaluar? 👋':'Same as last time? 👋','Porosit sërish':'Order again','Zgjidh lëngun':'Choose your juice','Lëng Natural 100% · 1.50€ · rrëshqit anash →':'Natural 100% juice · 1.50€ · swipe sideways →','Gati ✓':'Done ✓','Laqin 0.25L':'Lacin sparkling mineral water 0.25L',
+'Ujë natyral 0.25L':'Still water 0.25L','Ujë natyral 1L':'Still water 1L','Ujë mineral 0.25L':'Sparkling water 0.25L','Ujë mineral 1L':'Sparkling water 1L','Lëngje të ndryshme':'Assorted juices','Rrush':'Grape','Lëng Natural – Rrush':'Natural juice – Grape','Mollë':'Apple','Lëng Natural – Mollë':'Natural juice – Apple','Pjeshkë & mollë':'Peach & apple','Lëng Natural – Pjeshkë & mollë':'Natural juice – Peach & apple','Karotë, mollë & portokall':'Carrot, apple & orange','Lëng Natural – Karotë, mollë & portokall':'Natural juice – Carrot, apple & orange','Vishnje':'Sour cherry','Lëng Natural – Vishnje':'Natural juice – Sour cherry','Luleshtrydhe & mollë':'Strawberry & apple','Lëng Natural – Luleshtrydhe & mollë':'Natural juice – Strawberry & apple','Portokall':'Orange','Lëng Natural – Portokall':'Natural juice – Orange','Multivitaminë':'Multivitamin','Lëng Natural – Multivitaminë':'Natural juice – Multivitamin','Boronicë & mollë':'Blueberry & apple','Lëng Natural – Boronicë & mollë':'Natural juice – Blueberry & apple','🛵 Dërgesë në shtëpi':'🛵 Home delivery','🏃 Vij e marr vetë':'🏃 I\'ll pick it up','Merre te Proper Pizza, Rruga Pejë – Prishtinë, Komoran. Pa transport. Ju lajmërojmë kur të jetë gati.':'Pick it up at Proper Pizza, Rruga Pejë – Prishtinë, Komoran. No delivery fee. We\'ll let you know when it\'s ready.','Të tjera ▾':'More ▾','Më pak ▴':'Less ▴','Gjysmë-gjysmë':'Half & half','Dy shije në një picë · paguan shijen më të shtrenjtë':'Two flavours on one pizza · you pay the pricier one','Dy shije në një picë – p.sh. ½ Proper + ½ Macho':'Two flavours on one pizza – e.g. ½ Proper + ½ Macho','Zgjidh':'Choose','Madhësia':'Size','Gjysma e majtë':'Left half','Gjysma e djathtë':'Right half','Si herën e kaluar? 👋':'Same as last time? 👋','Porosit sërish':'Order again','Zgjidh lëngun':'Choose your juice','Lëng Natural 100% · 1.50€ · rrëshqit anash →':'Natural 100% juice · 1.50€ · swipe sideways →','Gati ✓':'Done ✓','Laqin 0.25L':'Lacin sparkling mineral water 0.25L',
 'Makiato e vogël':'Small macchiato','Makiato e madhe':'Large macchiato','Pa plum':'Coffee without foam','Amerikane':'Americano','Çaj':'Tea','Çaj i zi':'Black tea','Çokollatë e nxehtë':'Hot chocolate',
 'Espresso, makiato, cappuccino':'Espresso, macchiato, cappuccino','Çdo ditë nga ora 07:00 · espresso nga 1.00€':'Every day from 07:00 · espresso from 1.00€',
 'Galeria':'Gallery','Momente nga Proper':'Moments at Proper','Pica për shoqërinë':'Pizza for friends','60 cm · për 4 persona':'60 cm · for 4 people','Dërgesë deri në 24:00':'Delivery until 24:00','Gati për ty':'Ready for you',
@@ -444,7 +460,7 @@ function renderMenu_(){
   var h='';
   if(st.cat==='pica'||st.cat==='sandwich'){
     var arr=st.cat==='pica'?PIZZAS:SAND;
-    h='<div class="grid">'+arr.map(function(p,i){var pz=st.cat==='pica',price=pz?p[3][st.size]:p[3],key=p[0]+'|'+(pz?SIZES[st.size]:''),ok=st.added===key;
+    h=(st.cat==='pica'?'<button type="button" class="hhb" data-hhopen="1"><span style="font-size:34px;line-height:1">🍕</span><span style="flex:1"><b>Gjysmë-gjysmë</b><span>Dy shije në një picë – p.sh. ½ Proper + ½ Macho</span></span><span class="btn btn-o" style="min-height:40px;padding:8px 14px">Zgjidh</span></button>':'')+'<div class="grid">'+arr.map(function(p,i){var pz=st.cat==='pica',price=pz?p[3][st.size]:p[3],key=p[0]+'|'+(pz?SIZES[st.size]:''),ok=st.added===key;
       return '<div class="card"><img src="'+I+p[2]+'.webp" alt="'+p[0]+'" loading="lazy" style="width:100%;aspect-ratio:'+(pz?'1':'3/2')+';object-fit:contain"><div class="row"><b style="font-size:19px">'+p[0]+'</b><span class="price">'+price+'€</span></div><div class="desc">'+p[1]+'</div>'+
       '<button type="button" class="add'+(ok?' ok':'')+'" data-'+(pz?'p':'w')+'="'+i+'">'+(ok?'U shtua ✓':'+ Shto në porosi')+'</button></div>'}).join('')+'</div>';
   } else if(st.cat==='pije'){
@@ -523,6 +539,7 @@ function locate(){
 function total(){return st.order.reduce(function(a,k){var it=st.cart[k];return a+(it?unit(it)*it.qty:0)},0)}
 function updLink(){var a=$('send').querySelector('a');if(a)a.href=waLink(total())}
 function trAll(){tr($('combos'));tr($('featured'));tr($('menyja'));tr($('cart'))}
+var HH={a:0,b:6,sz:2};
 var JUICES=[['Rrush','grape'],['Mollë','apple'],['Pjeshkë & mollë','peach'],['Karotë, mollë & portokall','carrot'],['Vishnje','visnje'],['Luleshtrydhe & mollë','strawberry'],['Portokall','orange'],['Multivitaminë','multivitamin'],['Boronicë & mollë','blueberry']];
 var DIMG={'Lëngje të ndryshme':'lengje','Coca Cola 0.33L':'coca-cola-033','Coca Cola Zero 0.33L':'coca-cola-zero','Coca Cola 1.25L':'coca-cola-125','Fanta 0.33L':'fanta','Fanta Exotic 0.33L':'fanta-exotic','Schweppes 0.33L':'schweppes','Tonic 0.33L':'tonic','Ice Tea 0.33L':'ice-tea','Sprite 0.33L':'sprite','Ujë natyral 0.25L':'uje-natyral-025','Ujë mineral 0.25L':'uje-mineral-025','Golden Eagle':'golden-eagle','Laqin 0.25L':'lacin','Red Bull':'red-bull'};
 var UP_DRINKS=[['Coca Cola 0.33L','1.50'],['Coca Cola 1.25L','2.00'],['Fanta 0.33L','1.50'],['Sprite 0.33L','1.50'],['Ice Tea 0.33L','1.50'],['Ujë natyral 0.25L','1.00']];
@@ -533,6 +550,16 @@ function renderUps(){$('upsDrinks').innerHTML=UP_DRINKS.map(function(x){return u
 function openUps(next){upsNext=next;renderUps();$('ups').classList.add('show');document.body.style.overflow='hidden'}
 function closeUps(go){$('ups').classList.remove('show');document.body.style.overflow='';upsDone=true;if(go&&upsNext){var f=upsNext;upsNext=null;f()}}
 function renderJ(){$('jrow').innerHTML=JUICES.map(function(j){var n='Lëng Natural – '+j[0],it=st.cart[n+'|'],q=it?it.qty:0;return '<button type="button" class="jc'+(q?' in':'')+'" data-j="'+esc(j[0])+'"><img src="'+I+'pije/lengje/'+j[1]+'.webp?v=1" alt="" loading="lazy"><span>'+esc(j[0])+'</span><span class="pl">'+(q?'✓ '+q:'+ 1.50€')+'</span></button>'}).join('');trAll()}
+function hhList(){return PIZZAS.filter(function(p){return p[0]!=='Nutella'})}
+function hhPrice(){var L=hhList();return Math.max(+L[HH.a][3][HH.sz],+L[HH.b][3][HH.sz])}
+function renderHH(){var L=hhList(),A=L[HH.a],B=L[HH.b];
+  function row(w){return '<div class="hhrow">'+L.map(function(p,i){return '<button type="button" data-hh'+w+'="'+i+'" class="'+(HH[w]===i?'on':'')+'">'+p[0]+'</button>'}).join('')+'</div>'}
+  $('hhBody').innerHTML='<div class="hhpv"><img class="l" src="'+I+A[2]+'.webp" alt=""><img class="r" src="'+I+B[2]+'.webp" alt=""></div><div style="text-align:center;font-weight:800;font-size:17px;color:#0C0E12">½ '+A[0]+' + ½ '+B[0]+'</div>'+
+  '<div class="hhh">Madhësia</div><div class="hhsz">'+[1,2,3].map(function(z){return '<button type="button" data-hhs="'+z+'" class="'+(HH.sz===z?'on':'')+'">'+SIZES[z]+'</button>'}).join('')+'</div>'+
+  '<div class="hhh">Gjysma e majtë</div>'+row('a')+'<div class="hhh">Gjysma e djathtë</div>'+row('b')+
+  '<button type="button" class="btn btn-o" id="hhAdd" style="width:100%;margin-top:14px">Shto në porosi · '+eur(hhPrice())+'</button>';trAll();tr($('hh'))}
+function openHH(){if(st.size>=1)HH.sz=st.size;renderHH();$('hh').classList.add('show');document.body.style.overflow='hidden'}
+function closeHH(){$('hh').classList.remove('show');document.body.style.overflow=''}
 function openJ(){renderJ();$('jsh').classList.add('show');document.body.style.overflow='hidden'}
 function closeJ(){$('jsh').classList.remove('show');document.body.style.overflow=$('ups').classList.contains('show')?'hidden':''}
 function renderAll(){renderAgain();renderFeatured();renderMenu();renderCart();trAll()}
@@ -545,6 +572,12 @@ document.addEventListener('click',function(e){
   if(d.f){var f=PIZZAS.filter(function(x){return x[0]===d.f})[0];add(f[0]+'|'+SIZES[st.size],f[0],SIZES[st.size],f[3][st.size],'pizza');return}
   if(d.w){var w=SAND[+d.w];add(w[0]+'|',w[0],'',w[3],'food');return}
   if(d.c){var c=COMBOS[+d.c];add(c[0]+'|',c[0],'',c[3],'food');return}
+  if(d.hhopen){openHH();return}
+  if(d.hha){HH.a=+d.hha;renderHH();return}
+  if(d.hhb){HH.b=+d.hhb;renderHH();return}
+  if(d.hhs){HH.sz=+d.hhs;renderHH();return}
+  if(b.id==='hhX'){closeHH();return}
+  if(b.id==='hhAdd'){var L=hhList(),nm='½ '+L[HH.a][0]+' + ½ '+L[HH.b][0];add(nm+'|'+SIZES[HH.sz],nm,SIZES[HH.sz],hhPrice(),'pizza');closeHH();st.open=true;renderCart();return}
   if(d.mode){st.mode=d.mode;renderCart();return}
   if(b.id==='againBtn'){doAgain();return}
   if(d.juice){openJ();return}
