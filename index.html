@@ -321,6 +321,8 @@ footer{border-top:1px solid #1C2027;background:#090B0E;padding:44px 0 24px;font-
 <div id="citems"></div>
 <div class="mode" role="radiogroup" aria-label="Mënyra"><button type="button" data-mode="del" id="mDel">🛵 Dërgesë në shtëpi</button><button type="button" data-mode="pick" id="mPick">🏃 Vij e marr vetë</button></div>
 <div id="pickInfo" style="display:none;font-size:14px;font-weight:600;color:#0C0E12;background:#E6F6EC;border-radius:10px;padding:10px 12px;margin-top:10px">Merre te Proper Pizza, Rruga Pejë – Prishtinë, Komoran. Pa transport. Ju lajmërojmë kur të jetë gati.</div>
+<div class="mode" role="radiogroup" aria-label="Koha"><button type="button" data-when="now" id="wNow">⚡ Sa më shpejt</button><button type="button" data-when="later" id="wLater">🕒 Në orë të caktuar</button></div>
+<select id="when" class="inp" aria-label="Ora e porosisë" style="display:none;margin-top:8px;font-weight:700"></select>
 <div id="loyal"></div>
 <div id="feeRow" style="font-size:14px;font-weight:600;color:#0C0E12;background:#FFF1E2;border-radius:10px;padding:10px 12px;margin-top:10px"></div>
 <div style="padding:14px 0 10px">
@@ -362,7 +364,7 @@ var DICT={
 'Sos domatesh, djathë, suxhuk, sos loca':'Tomato sauce, cheese, sujuk, loca sauce','Sos domatesh, djathë, suxhuk, sos BBQ':'Tomato sauce, cheese, sujuk, BBQ sauce',
 'Sos, djathë, kërpudha':'Sauce, cheese, mushrooms','Sos, djathë, domate, speca, misër':'Sauce, cheese, tomato, peppers, corn','Nutella, dredhëza, banane':'Nutella, strawberries, banana',
 'Vegjetariane':'Vegetarian','Përshutë':'Ham','Proshutë, suxhuk, djathë':'Ham, sujuk, cheese','Proshutë, djathë':'Ham, cheese','Suxhuk, djathë':'Sujuk, cheese','Tuna, djathë':'Tuna, cheese',
-'Ujë natyral 0.25L':'Still water 0.25L','Ujë natyral 1L':'Still water 1L','Ujë mineral 0.25L':'Sparkling water 0.25L','Ujë mineral 1L':'Sparkling water 1L','Lëngje të ndryshme':'Assorted juices','Rrush':'Grape','Lëng Natural – Rrush':'Natural juice – Grape','Mollë':'Apple','Lëng Natural – Mollë':'Natural juice – Apple','Pjeshkë & mollë':'Peach & apple','Lëng Natural – Pjeshkë & mollë':'Natural juice – Peach & apple','Karotë, mollë & portokall':'Carrot, apple & orange','Lëng Natural – Karotë, mollë & portokall':'Natural juice – Carrot, apple & orange','Vishnje':'Sour cherry','Lëng Natural – Vishnje':'Natural juice – Sour cherry','Luleshtrydhe & mollë':'Strawberry & apple','Lëng Natural – Luleshtrydhe & mollë':'Natural juice – Strawberry & apple','Portokall':'Orange','Lëng Natural – Portokall':'Natural juice – Orange','Multivitaminë':'Multivitamin','Lëng Natural – Multivitaminë':'Natural juice – Multivitamin','Boronicë & mollë':'Blueberry & apple','Lëng Natural – Boronicë & mollë':'Natural juice – Blueberry & apple','🛵 Dërgesë në shtëpi':'🛵 Home delivery','🏃 Vij e marr vetë':'🏃 I\'ll pick it up','Merre te Proper Pizza, Rruga Pejë – Prishtinë, Komoran. Pa transport. Ju lajmërojmë kur të jetë gati.':'Pick it up at Proper Pizza, Rruga Pejë – Prishtinë, Komoran. No delivery fee. We\'ll let you know when it\'s ready.','Të tjera ▾':'More ▾','Më pak ▴':'Less ▴','Gjysmë-gjysmë':'Half & half','Gjysmë-gjysmë ose 4 Stinët':'Half & half or Four Seasons','2 shije në një picë, ose 4 shije te pica 60 cm':'2 flavours on one pizza, or 4 on the 60 cm','½ + ½ Gjysmë':'½ + ½ Half','4 Stinët':'Four Seasons','4 Stinët · 60 cm':'Four Seasons · 60 cm','Pjesa 1 (lart majtas)':'Quarter 1 (top left)','Pjesa 2 (lart djathtas)':'Quarter 2 (top right)','Pjesa 3 (poshtë djathtas)':'Quarter 3 (bottom right)','Pjesa 4 (poshtë majtas)':'Quarter 4 (bottom left)','Paguan shijen më të shtrenjtë':'Two flavours on one pizza · you pay the pricier one','Dy shije në një picë – p.sh. ½ Proper + ½ Macho':'Two flavours on one pizza – e.g. ½ Proper + ½ Macho','Zgjidh':'Choose','Madhësia':'Size','Gjysma e majtë':'Left half','Gjysma e djathtë':'Right half','Si herën e kaluar? 👋':'Same as last time? 👋','Porosit sërish':'Order again','Zgjidh lëngun':'Choose your juice','Lëng Natural 100% · 1.50€ · rrëshqit anash →':'Natural 100% juice · 1.50€ · swipe sideways →','Gati ✓':'Done ✓','Laqin 0.25L':'Lacin sparkling mineral water 0.25L',
+'Ujë natyral 0.25L':'Still water 0.25L','Ujë natyral 1L':'Still water 1L','Ujë mineral 0.25L':'Sparkling water 0.25L','Ujë mineral 1L':'Sparkling water 1L','Lëngje të ndryshme':'Assorted juices','Rrush':'Grape','Lëng Natural – Rrush':'Natural juice – Grape','Mollë':'Apple','Lëng Natural – Mollë':'Natural juice – Apple','Pjeshkë & mollë':'Peach & apple','Lëng Natural – Pjeshkë & mollë':'Natural juice – Peach & apple','Karotë, mollë & portokall':'Carrot, apple & orange','Lëng Natural – Karotë, mollë & portokall':'Natural juice – Carrot, apple & orange','Vishnje':'Sour cherry','Lëng Natural – Vishnje':'Natural juice – Sour cherry','Luleshtrydhe & mollë':'Strawberry & apple','Lëng Natural – Luleshtrydhe & mollë':'Natural juice – Strawberry & apple','Portokall':'Orange','Lëng Natural – Portokall':'Natural juice – Orange','Multivitaminë':'Multivitamin','Lëng Natural – Multivitaminë':'Natural juice – Multivitamin','Boronicë & mollë':'Blueberry & apple','Lëng Natural – Boronicë & mollë':'Natural juice – Blueberry & apple','🛵 Dërgesë në shtëpi':'🛵 Home delivery','🏃 Vij e marr vetë':'🏃 I\'ll pick it up','Merre te Proper Pizza, Rruga Pejë – Prishtinë, Komoran. Pa transport. Ju lajmërojmë kur të jetë gati.':'Pick it up at Proper Pizza, Rruga Pejë – Prishtinë, Komoran. No delivery fee. We\'ll let you know when it\'s ready.','Të tjera ▾':'More ▾','Më pak ▴':'Less ▴','Gjysmë-gjysmë':'Half & half','Gjysmë-gjysmë ose 4 Stinët':'Half & half or Four Seasons','2 shije në një picë, ose 4 shije te pica 60 cm':'2 flavours on one pizza, or 4 on the 60 cm','½ + ½ Gjysmë':'½ + ½ Half','4 Stinët':'Four Seasons','4 Stinët · 60 cm':'Four Seasons · 60 cm','Pjesa 1 (lart majtas)':'Quarter 1 (top left)','Pjesa 2 (lart djathtas)':'Quarter 2 (top right)','Pjesa 3 (poshtë djathtas)':'Quarter 3 (bottom right)','Pjesa 4 (poshtë majtas)':'Quarter 4 (bottom left)','Paguan shijen më të shtrenjtë':'Two flavours on one pizza · you pay the pricier one','Dy shije në një picë – p.sh. ½ Proper + ½ Macho':'Two flavours on one pizza – e.g. ½ Proper + ½ Macho','Zgjidh':'Choose','Madhësia':'Size','Gjysma e majtë':'Left half','Gjysma e djathtë':'Right half','⚡ Sa më shpejt':'⚡ As soon as possible','🕒 Në orë të caktuar':'🕒 At a set time','Si herën e kaluar? 👋':'Same as last time? 👋','Porosit sërish':'Order again','Zgjidh lëngun':'Choose your juice','Lëng Natural 100% · 1.50€ · rrëshqit anash →':'Natural 100% juice · 1.50€ · swipe sideways →','Gati ✓':'Done ✓','Laqin 0.25L':'Lacin sparkling mineral water 0.25L',
 'Makiato e vogël':'Small macchiato','Makiato e madhe':'Large macchiato','Pa plum':'Coffee without foam','Amerikane':'Americano','Çaj':'Tea','Çaj i zi':'Black tea','Çokollatë e nxehtë':'Hot chocolate',
 'Espresso, makiato, cappuccino':'Espresso, macchiato, cappuccino','Çdo ditë nga ora 07:00 · espresso nga 1.00€':'Every day from 07:00 · espresso from 1.00€',
 'Galeria':'Gallery','Momente nga Proper':'Moments at Proper','Pica për shoqërinë':'Pizza for friends','60 cm · për 4 persona':'60 cm · for 4 people','Dërgesë deri në 24:00':'Delivery until 24:00','Gati për ty':'Ready for you',
@@ -387,6 +389,7 @@ var DICT={
 'A do të shtosh diçka?':'Anything to add?','Pije të ftohta, pomfrit apo salca për picën':'Cold drinks, fries or sauces for your pizza','Shtesa':'Sides','Vazhdo te lokacioni →':'Continue to location →','Jo, faleminderit':'No, thanks','Mbyll':'Close','Djathë ekstra':'Extra cheese','Suxhuk':'Sujuk','Kërpudha':'Mushrooms','Vezë':'Egg','Ullinj':'Olives','Kikirika':'Peanuts','Majonez Remia':'Remia mayonnaise','Keqap Remia':'Remia ketchup','Misër':'Corn','Pomfrit':'Fries','Sos':'Sauce','Sos Loca':'Loca sauce','Sos Macho':'Macho sauce'
 };
 var PAT=[
+[/^Sot (\d\d:\d\d)$/,'Today $1'],[/^Nesër (\d\d:\d\d)$/,'Tomorrow $1'],
 [/^Kartela e besnikërisë: (\d+)\/10 vula · çdo picë = 1 vulë, e 11-ta falas 🍕$/,'Loyalty card: $1/10 stamps · every pizza = 1 stamp, the 11th is free 🍕'],[/^🎁 Ke 10 vula! Një picë 30 cm e ke falas: (.+)$/,'🎁 You have 10 stamps! One 30 cm pizza is free: $1'],
 [/^Shto (.+) · (\d+ cm) · (.+)$/,'Add $1 · $2 · $3'],[/^(\d+) artikull · (.+)$/,'$1 item · $2'],[/^(\d+) artikuj · (.+)$/,'$1 items · $2'],
 [/^· Shiko porosinë & adresën$/,'· View order & address'],[/^· Mbyll$/,'· Close'],[/^(.+) \/ copë$/,'$1 each'],
@@ -420,7 +423,7 @@ var EXTRAS=[['kikirika','Kikirika',0.5],['keqap','Keqap Remia',0.15],['majonez',
 var COMBOS=[['Kombo Solo','Pica Proper 30 cm + Coca Cola 0.33L','proper','6.50','7.00'],['Kombo Familja','Pica Proper 60 cm + Coca Cola 1.25L','macho','18.00','18.80'],['Kombo Sandwich','Sandwich Proper + Ice Tea 0.33L','sandwich','3.50','4.00']];
 
 var ORDER='#'+(function(){var d=new Date();return ('0'+d.getHours()).slice(-2)+('0'+d.getMinutes()).slice(-2)+'-'+Math.floor(10+Math.random()*90)})();
-var st={mode:'del',cat:'pica',size:1,cart:{},order:[],open:false,loc:null,locState:'',added:null};
+var st={wl:false,mode:'del',cat:'pica',size:1,cart:{},order:[],open:false,loc:null,locState:'',added:null};
 function $(id){return document.getElementById(id)}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function eur(n){return n.toFixed(2)+'€'}
@@ -501,6 +504,15 @@ function doAgain(){var L=ls('pp-last');if(!L)return;L.items.forEach(function(it)
 function saveSent(){var items=st.order.map(function(k){var it=st.cart[k];return {name:it.name,size:it.size,price:it.price,qty:it.qty,kind:it.kind,note:it.note,extras:it.extras}});
   ls('pp-last',{items:items,t:Date.now()});ls('pp-me',{m:st.mode,n:$('emri').value.trim(),t:$('telefoni').value.trim(),a:$('adresa').value.trim()});
   var n=stamps();if(disc())n-=10;ls('pp-vula',n+pizzasIn())}
+function pad(n){return ('0'+n).slice(-2)}
+function slots(){var now=new Date(),min=new Date(now.getTime()+45*60000),out=[];
+  for(var d=0;d<2;d++){var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d);
+    for(var m=9*60;m<=23*60+45;m+=15){var t=new Date(day.getTime()+m*60000);if(t<min)continue;
+      var lbl=(d?'Nesër':'Sot')+' '+pad(t.getHours())+':'+pad(t.getMinutes());out.push(lbl)}}
+  return out}
+function renderWhen(){var w=$('when'),L=slots(),cur=w.value;$('wNow').className=st.wl?'':'on';$('wLater').className=st.wl?'on':'';$('wNow').setAttribute('aria-checked',!st.wl);$('wLater').setAttribute('aria-checked',st.wl);w.style.display=st.wl?'':'none';
+  if(st.wl){w.innerHTML=L.map(function(x){return '<option value="'+x+'"'+(x===cur?' selected':'')+'>'+x+'</option>'}).join('');if(cur&&L.indexOf(cur)<0)w.selectedIndex=0}}
+function whenTxt(){if(!st.wl||!$('when').value)return '';var v=$('when').value.split(' '),dt=new Date();if(v[0]==='Nesër')dt.setDate(dt.getDate()+1);return v[1]+' ('+v[0].toLowerCase()+', '+pad(dt.getDate())+'.'+pad(dt.getMonth()+1)+')'}
 function renderCart(){try{renderCart_()}finally{tr($('cart'))}}
 function renderCart_(){
   var count=0,total=0;
@@ -511,7 +523,7 @@ function renderCart_(){
     if(it.kind!=='drink'&&it.kind!=='side')s+='<input class="note" type="text" aria-label="Shënim për '+esc(it.name)+'" placeholder="Shënim, p.sh. pa kaçkavall, pa kërpudha" value="'+esc(it.note)+'">';
     if(it.kind==='pizza')s+='<div class="chips"><span style="font-size:13px;font-weight:600;color:#5B616C;align-self:center">Ekstra:</span>'+EXTRAS.filter(function(e){return it.more||e[0]==='sosloca'||e[0]==='sosmacho'||it.extras.indexOf(e[0])>-1}).map(function(e){var on=it.extras.indexOf(e[0])>-1;return '<button type="button" aria-pressed="'+on+'" class="'+(on?'on':'')+'" data-x="'+e[0]+'">'+(on?'✓ ':'+ ')+e[1]+' '+eur(e[2])+'</button>'}).join('')+'<button type="button" class="more" data-more="1" aria-expanded="'+!!it.more+'">'+(it.more?'Më pak ▴':'Të tjera ▾')+'</button></div>';
     return s+'</div>'}).join('');
-  renderLoyal();var pk=st.mode==='pick';$('mDel').className=pk?'':'on';$('mPick').className=pk?'on':'';$('mDel').setAttribute('aria-checked',!pk);$('mPick').setAttribute('aria-checked',pk);$('delBox').style.display=pk?'none':'';$('feeRow').style.display=pk?'none':'';$('pickInfo').style.display=pk?'':'none';var dd=disc(),f=fee();$('feeRow').textContent=feeLine();var grand=total-dd+(f||0);
+  renderLoyal();renderWhen();var pk=st.mode==='pick';$('mDel').className=pk?'':'on';$('mPick').className=pk?'on':'';$('mDel').setAttribute('aria-checked',!pk);$('mPick').setAttribute('aria-checked',pk);$('delBox').style.display=pk?'none':'';$('feeRow').style.display=pk?'none':'';$('pickInfo').style.display=pk?'':'none';var dd=disc(),f=fee();$('feeRow').textContent=feeLine();var grand=total-dd+(f||0);
   $('cart').classList.toggle('show',count>0);
   $('cbox').classList.toggle('open',st.open);
   $('sum').innerHTML=count+(count===1?' artikull':' artikuj')+' · '+eur(grand)+' <span style="color:#5B616C;font-weight:500">· '+(st.open?'Mbyll':'Shiko porosinë &amp; adresën')+'</span>';
@@ -525,7 +537,8 @@ function waLink(total){
   var lines=st.order.map(function(k){var it=st.cart[k],n=it.note.trim(),ex=it.extras.map(function(id){return EXTRAS.filter(function(x){return x[0]===id})[0][1].toLowerCase()});
     return it.qty+'× '+it.name+(it.size?' ('+it.size+')':'')+' – '+eur(unit(it)*it.qty)+(ex.length?'\n   + '+ex.join(', '):'')+(n?'\n   ↳ '+n:'')});
   var dd=disc(),dl=dd?'\n🎁 Picë falas (kartela e besnikërisë, 10 vula): −'+eur(dd)+' – verifikoni klientin':'',f=fee();
-  var m='Përshëndetje Proper Pizza! Porosia '+ORDER+(EN?' (klienti flet anglisht 🇬🇧)':'')+'\nEmri: '+$('emri').value.trim()+'\nTel: '+$('telefoni').value.trim()+'\n\n'+lines.join('\n')+'\n\nNëntotali: '+eur(total)+dl+'\n'+(st.mode==='pick'?'🏃 MERR VETË te picëria (pa transport)\nTotali: '+eur(total-dd):f==null?'Transporti: llogaritet nga stafi (falas deri 5 km, +1€/km)\nTotali pa transport: '+eur(total-dd):feeLine()+'\nTotali: '+eur(total-dd+f))+(st.mode==='pick'?'':'\nAdresa: '+$('adresa').value.trim())+(st.mode!=='pick'&&st.loc?'\nLokacioni: https://maps.google.com/?q='+st.loc[0].toFixed(6)+','+st.loc[1].toFixed(6):'');
+  var wt=whenTxt();
+  var m=(wt?'⏰ PËR ORËN '+wt+' – JO TANI!\n':'')+'Përshëndetje Proper Pizza! Porosia '+ORDER+(EN?' (klienti flet anglisht 🇬🇧)':'')+'\nEmri: '+$('emri').value.trim()+'\nTel: '+$('telefoni').value.trim()+'\n\n'+lines.join('\n')+'\n\nNëntotali: '+eur(total)+dl+'\n'+(st.mode==='pick'?'🏃 MERR VETË te picëria (pa transport)\nTotali: '+eur(total-dd):f==null?'Transporti: llogaritet nga stafi (falas deri 5 km, +1€/km)\nTotali pa transport: '+eur(total-dd):feeLine()+'\nTotali: '+eur(total-dd+f))+(st.mode==='pick'?'':'\nAdresa: '+$('adresa').value.trim())+(st.mode!=='pick'&&st.loc?'\nLokacioni: https://maps.google.com/?q='+st.loc[0].toFixed(6)+','+st.loc[1].toFixed(6):'');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 }
 var gT;
@@ -589,6 +602,7 @@ document.addEventListener('click',function(e){
   if(d.hhs){HH.sz=+d.hhs;renderHH();return}
   if(b.id==='hhX'){closeHH();return}
   if(b.id==='hhAdd'){var nm=hhName(),hz=HH.q?3:HH.sz;add(nm+'|'+SIZES[hz],nm,SIZES[hz],hhPrice(),'pizza');closeHH();st.open=true;renderCart();return}
+  if(d.when){st.wl=d.when==='later';renderCart();return}
   if(d.mode){st.mode=d.mode;renderCart();return}
   if(b.id==='againBtn'){doAgain();return}
   if(d.juice){openJ();return}
@@ -606,6 +620,7 @@ document.addEventListener('click',function(e){
   if(b.id==='locbtn'){if(!upsDone){openUps(locate);return}locate();return}
   if(b.id==='needloc'){st.open=true;renderCart();if(!upsDone){openUps(locate);return}locate();return}
 });
+document.addEventListener('change',function(e){if(e.target.id==='when')updLink()});
 document.addEventListener('input',function(e){
   if(e.target.classList.contains('note')){var k=e.target.closest('.ci').dataset.k;if(st.cart[k])st.cart[k].note=e.target.value;updLink()}
   if(e.target.id==='adresa'||e.target.id==='telefoni'||e.target.id==='emri'){var telOk=$('telefoni').value.replace(/\D/g,'').length>=9,can=telOk&&(st.mode==='pick'||!(st.km!=null&&st.km>MAX_KM)&&(!!st.loc||(st.locState==='err'&&$('adresa').value.trim().length>=5))),has=!!$('send').querySelector('a');if(can!==has)renderCart();else updLink()}
