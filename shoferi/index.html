@@ -78,6 +78,7 @@ function parse(t){
   var s=t.match(/Shënim:\s*(.+)/i); if(s)o.addr=(o.addr?o.addr+'\n':'')+'Shënim: '+s[1].trim();
   var wn=t.match(/⏰ PËR ORËN\s*(.+?)\s*–/);if(wn)o.when=wn[1];
   if(/MERR VETË/.test(t))o.pick=true;
+  var py=t.match(/Pagesa:\s*(.+)/);if(py)o.pay=py[1].trim();
   var tot=t.match(/Totali:\s*([\d.,]+\s*€)/i); if(tot)o.total=tot[1].replace(/\s/g,'');
   var n=t.match(/Lokacioni për porosinë\s*–\s*(.+)/i)||t.match(/Emri:\s*(.+)/i); if(n)o.name=n[1].trim();
   var items=t.split('\n').filter(function(l){return /^\s*\d+×/.test(l)}).map(function(l){return l.trim().replace(/\s+–\s+[\d.,]+€$/,'')});
@@ -93,7 +94,7 @@ function render(){
     return '<div class="card'+(o.done?' done':'')+'" data-i="'+i+'">'+
       '<div class="h"><span class="name">'+esc(o.name||('Dërgesa '+(orders.length-i)))+' <span style="color:#7D8390;font-weight:500;font-size:14px">· '+hh+'</span></span>'+(o.total?'<span class="tot">'+esc(o.total)+'</span>':'')+'</div>'+
       (o.items?'<div style="font-size:15px">'+esc(o.items)+'</div>':'')+
-      (o.when?'<div style="background:#FFD54A;color:#1A1300;font-weight:800;border-radius:10px;padding:6px 10px;margin:6px 0">⏰ Për orën '+esc(o.when)+'</div>':'')+(o.pick?'<div style="background:#2FBF71;color:#fff;font-weight:800;border-radius:10px;padding:6px 10px;margin:6px 0">🏃 Merr vetë – jo dërgesë</div>':'')+
+      (o.when?'<div style="background:#FFD54A;color:#1A1300;font-weight:800;border-radius:10px;padding:6px 10px;margin:6px 0">⏰ Për orën '+esc(o.when)+'</div>':'')+(o.pay?'<div style="background:'+(/KARTEL/.test(o.pay)?'#8B6CF0':'#1FA855')+';color:#fff;font-weight:800;border-radius:10px;padding:6px 10px;margin:6px 0">'+esc(o.pay)+'</div>':'')+(o.pick?'<div style="background:#2FBF71;color:#fff;font-weight:800;border-radius:10px;padding:6px 10px;margin:6px 0">🏃 Merr vetë – jo dërgesë</div>':'')+
       (o.addr?'<div class="addr">'+esc(o.addr)+'</div>':'')+
       (o.done?'<span class="tag" style="align-self:flex-start">✓ Dorëzuar</span>':'')+
       '<div class="row">'+

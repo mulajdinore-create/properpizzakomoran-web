@@ -55,7 +55,7 @@ export class Vula extends DurableObject {
         items: (Array.isArray(o.items) ? o.items : []).slice(0, 40).map((x) => clean(x, 160)),
         pica: Math.max(0, Math.min(40, parseInt(o.pica, 10) || 0)),
         gift: !!o.gift, total: clean(o.total, 20), mode: o.mode === "pick" ? "pick" : "del",
-        when: clean(o.when, 40), addr: clean(o.addr, 200),
+        when: clean(o.when, 40), pay: clean(o.pay, 20), addr: clean(o.addr, 200),
         status: "pending", t: Date.now(),
       };
       await S.put("o:" + id, rec);

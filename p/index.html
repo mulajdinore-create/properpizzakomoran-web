@@ -47,6 +47,7 @@ function show(j){var o=j.o,h='';
   h+='<div style="display:flex;justify-content:space-between;gap:10px"><div><div class="big">'+esc(o.emri||'Pa emër')+'</div><div class="muted">'+pretty(o.tel)+' · '+esc(o.nr)+' · dërguar '+tm(o.t)+'</div></div><div class="big" style="color:var(--orange)">'+esc(o.total)+'</div></div>';
   if(o.when)h+='<div><span class="tag y">⏰ Për orën '+esc(o.when)+'</span></div>';
   h+='<div><span class="tag '+(o.mode==='pick'?'gr">🏃 Merr vetë':'y" style="background:#66CCF2;color:#0C1A22">🛵 Dërgesë')+'</span></div>';
+  if(o.pay)h+='<div><span class="tag '+(o.pay==='Kesh'?'gr">💵 Kesh':'vi">💳 Kartelë')+'</span></div>';
   if(o.addr)h+='<div class="muted">📍 '+esc(o.addr)+'</div>';
   h+='<div class="it">'+o.items.map(esc).join('<br>')+'</div>';
   if(o.tel)h+='<div class="muted">Vulat e klientit tani: <b style="color:#fff">'+j.vula+'/10</b>'+dots(Math.min(j.vula,10))+'</div>';
