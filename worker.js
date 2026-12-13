@@ -152,6 +152,13 @@ export class Vula extends DurableObject {
       return J({ list: all });
     }
 
+    if (b.action === "customer") {
+      const t = normTel(b.tel);
+      const c = t ? await S.get("c:" + t) : null;
+      const m = await S.list({ prefix: "o:" });
+      const ords = [...m.values()].filter((o) => o.tel === t).sort((a, z) => z.t - a.t).slice(0, 60);
+      return J({ c, orders: ords });
+    }
     if (b.action === "list") {
       const m = await S.list({ prefix: "c:" });
       const all = [...m.values()].sort((a, z) => (z.last || 0) - (a.last || 0));

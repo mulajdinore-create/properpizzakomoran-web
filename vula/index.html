@@ -38,6 +38,25 @@ input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparen
 .c .vv{font-weight:800;font-size:20px;white-space:nowrap}
 .c .a{display:flex;gap:8px}.c .a .btn{min-height:44px;font-size:15px;flex:1}
 .hide{display:none!important}
+.c .n{cursor:pointer}.c .h>div:first-child{cursor:pointer}
+#kart{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
+#kart.show{display:flex}
+#kart .sheet{background:var(--bg);border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-width:620px;max-height:92vh;overflow:auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:14px}
+@media(min-width:700px){#kart{align-items:center}#kart .sheet{border-radius:24px}}
+.kc{border-radius:20px;padding:18px;background:linear-gradient(135deg,#F28322,#C9600F);color:#160E05;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 34px rgba(242,131,34,.25)}
+.kc .top{display:flex;align-items:center;gap:12px}.kc .top img{width:52px;height:52px}
+.kc .nm{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:30px;line-height:1}
+.kc .tl{font-weight:700;font-size:15px;opacity:.85}
+.kc .vd{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:rgba(255,255,255,.92);border-radius:16px;padding:14px}
+.kc .vd i{aspect-ratio:1;border-radius:50%;border:3px solid var(--violet);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#fff;font-size:18px}
+.kc .vd i.on{background:var(--violet)}
+.stt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stt div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stt b{display:block;font-size:22px}.stt span{font-size:13px;color:var(--muted)}
+.oh{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.oh .r1{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.oh .its{color:#D7DAE0;line-height:1.45}
+.oh .mt{color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -81,6 +100,7 @@ input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparen
       <div class="row" style="align-items:center"><div style="font-weight:700;font-size:18px;flex:2">Klientët <span class="st" id="cnt"></span></div><button class="btn d" id="reload" style="flex:0 0 auto;min-height:40px">↻</button></div>
       <input id="q" placeholder="Kërko emër ose numër…">
       <div class="cl" id="list"></div>
+      <div class="st">Prek një klient për të hapur kartelën e tij.</div>
     </div>
     <div class="card">
       <div style="font-weight:700;font-size:18px">Kamarierët</div>
@@ -97,6 +117,7 @@ input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparen
     <button class="btn d" id="logout">Dil</button>
   </div>
 </div>
+<div id="kart" role="dialog" aria-modal="true" aria-label="Kartela e klientit"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:18px">Kartela e klientit</div><button class="btn d" id="kx" style="min-height:40px">✕</button></div><div id="kbody" style="display:flex;flex-direction:column;gap:14px"></div></div></div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},load,PIN='',ALL=[],N=1,giftReq=false;
@@ -121,7 +142,7 @@ function render(){var q=$('q').value.toLowerCase().trim(),qd=q.replace(/\D/g,'')
   var L=ALL.filter(function(c){return !q||(c.emri||'').toLowerCase().indexOf(q)>-1||(qd&&(c.tel.indexOf(qd)>-1||c.tel.indexOf('383'+qd.replace(/^0/,''))>-1))});
   $('cnt').textContent='('+ALL.length+')';
   $('list').innerHTML=L.slice(0,200).map(function(c){var d=new Date(c.last||c.first);
-    return '<div class="c'+(c.vula>=10?' gift':'')+'"><div class="h"><div><div class="n">'+esc(c.emri||'Pa emër')+(c.vula>=10?' 🎁':'')+'</div><div class="t">'+pretty(c.tel)+' · '+c.pica+' pica · e fundit '+d.getDate()+'.'+(d.getMonth()+1)+'.</div></div><div class="vv">'+c.vula+'/10</div></div>'+dots(c.vula)+
+    return '<div class="c'+(c.vula>=10?' gift':'')+'" data-tel="'+c.tel+'"><div class="h"><div><div class="n">'+esc(c.emri||'Pa emër')+(c.vula>=10?' 🎁':'')+'</div><div class="t">'+pretty(c.tel)+' · '+c.pica+' pica · e fundit '+d.getDate()+'.'+(d.getMonth()+1)+'.</div></div><div class="vv">'+c.vula+'/10</div></div>'+dots(c.vula)+
       '<div class="a"><button class="btn d" data-a="-1" data-t="'+c.tel+'">−1</button><button class="btn d" data-a="1" data-t="'+c.tel+'">+1</button>'+(c.vula>=10?'<button class="btn v" data-g="'+c.tel+'">🎁 Dhurata</button>':'')+'<a class="btn d" href="https://wa.me/'+c.tel+'" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a></div></div>'}).join('')||'<div class="st">Asnjë klient.</div>';
   who()}
 function load(){return api({action:'list'}).then(function(j){ALL=j.list||[];render()})}
@@ -162,6 +183,26 @@ $('wAdd').onclick=function(){api({action:'waiterAdd',emri:$('wn').value,code:$('
 $('wl').onclick=function(e){var b=e.target.closest('[data-wd]');if(!b||!confirm('Fshi këtë kamarier?'))return;api({action:'waiterDel',k:b.dataset.wd}).then(loadW)};
 $('oRe').onclick=loadO;
 var _load=load;load=function(){loadW();loadO();return _load()};
+function money(s){var v=parseFloat(String(s||'').replace(',','.').replace(/[^0-9.]/g,''));return isNaN(v)?0:v}
+function openK(tel){$('kart').classList.add('show');$('kbody').innerHTML='<div class="st">Duke ngarkuar…</div>';
+  api({action:'customer',tel:tel}).then(function(j){var c=j.c||{tel:norm(tel),emri:'',vula:0,pica:0,dhurata:0},O=j.orders||[],acc=O.filter(function(o){return o.status==='accepted'});
+    var sp=acc.reduce(function(a,o){return a+money(o.total)},0),d0=c.first||((O[O.length-1]||{}).t),dl=c.last||((O[0]||{}).t),v=Math.min(c.vula,10),dots='';
+    for(var i=0;i<10;i++)dots+='<i class="'+(i<v?'on':'')+'">'+(i<v?'✓':'')+'</i>';
+    var h='<div class="kc"><div class="top"><img src="/img/logo.webp" alt=""><div style="flex:1"><div class="nm">'+esc(c.emri||'Pa emër')+'</div><div class="tl">'+pretty(c.tel)+'</div></div><div style="text-align:right"><div class="nm">'+c.vula+'/10</div><div class="tl">vula</div></div></div><div class="vd">'+dots+'</div>'+
+      (c.vula>=10?'<div style="font-weight:800">🎁 Ka të drejtë për 1 picë 30 cm falas</div>':'<div class="tl">Edhe '+(10-c.vula)+' pica deri te pica falas</div>')+'</div>';
+    h+='<div class="row"><a class="btn d" href="tel:+'+c.tel+'">📞 Thirr</a><a class="btn d" href="https://wa.me/'+c.tel+'" target="_blank" rel="noopener">💬 WhatsApp</a></div>';
+    h+='<div class="stt"><div><b>'+acc.length+'</b><span>porosi të pranuara</span></div><div><b>'+c.pica+'</b><span>pica gjithsej</span></div><div><b>'+sp.toFixed(2)+'€</b><span>shpenzuar (nga faqja)</span></div><div><b>'+(c.dhurata||0)+'</b><span>pica falas të marra</span></div><div><b>'+(d0?tm(d0).split(' ')[0]:'—')+'</b><span>klient që nga</span></div><div><b>'+(dl?tm(dl):'—')+'</b><span>porosia e fundit</span></div></div>';
+    h+='<div class="row"><button class="btn d" data-ka="-1">−1 vulë</button><button class="btn g" data-ka="1">+1 vulë</button></div>'+(c.vula>=10?'<button class="btn v" data-kg="1">🎁 Dhurata u përdor (−10)</button>':'');
+    h+='<div><label for="ken">Emri dhe mbiemri</label><div class="row"><input id="ken" value="'+esc(c.emri)+'"><button class="btn d" data-ks="1" style="flex:0 0 auto">Ruaj</button></div></div>';
+    h+='<div style="font-weight:700;font-size:18px">Historiku i porosive ('+O.length+')</div>';
+    h+=O.map(function(o){return '<div class="oh"><div class="r1"><span>'+tm(o.t)+(o.gift?' 🎁':'')+'</span><span style="color:var(--orange)">'+esc(o.total)+'</span></div><div class="its">'+(o.items||[]).map(esc).join('<br>')+'</div><div class="mt">'+(o.mode==='pick'?'🏃 Merr vetë':'🛵 Dërgesë')+(o.pay?' · '+esc(o.pay):'')+(o.when?' · ⏰ '+esc(o.when):'')+' · '+(o.status==='accepted'?'✅ '+esc(o.by)+(o.added?' · +'+o.added+' vula':''):'⏳ Pa pranuar')+'</div></div>'}).join('')||'<div class="st">Ende asnjë porosi nga faqja (vulat mund të jenë shtuar me dorë).</div>';
+    $('kbody').innerHTML=h;$('kbody').dataset.tel=c.tel}).catch(function(e){$('kbody').innerHTML='<div class="msg err" style="display:block">'+esc(e.message)+'</div>'})}
+$('kart').onclick=function(e){if(e.target.id==='kart'||e.target.closest('#kx')){$('kart').classList.remove('show');return}
+  var b=e.target.closest('button');if(!b)return;var t=$('kbody').dataset.tel;
+  if(b.dataset.ka)api({action:'add',tel:t,n:+b.dataset.ka}).then(function(j){upsert(j.c);openK(t)}).catch(function(er){alert(er.message)});
+  if(b.dataset.kg){if(!confirm('Klienti merr 1 picë 30 cm falas (−10 vula)?'))return;api({action:'redeem',tel:t}).then(function(j){upsert(j.c);openK(t)}).catch(function(er){alert(er.message)})}
+  if(b.dataset.ks)api({action:'save',tel:t,emri:$('ken').value}).then(function(j){upsert(j.c);openK(t)}).catch(function(er){alert(er.message)})};
+$('list').addEventListener('click',function(e){if(e.target.closest('button,a'))return;var c=e.target.closest('.c');if(c&&c.dataset.tel)openK(c.dataset.tel)});
 start();
 })();
 </script>
