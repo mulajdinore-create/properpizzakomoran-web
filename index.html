@@ -428,7 +428,10 @@ var PAT=[
 [/^(\d+ cm) – (.+)$/,function(m,a,b){return a+' – '+(DICT[b]||b)}],[/^Jashtë zonës së dërgesës \((.+) km\)$/,'Outside delivery area ($1 km)'],[/^Nuk dërgojmë mbi 10 km \((.+) km\)\. Mund ta marrësh te picëria ose na thirr: (.+)$/,'We don\'t deliver beyond 10 km ($1 km). You can pick it up at the pizzeria or call us: $2'],[/^Shto (.+)$/,'Add $1'],[/^Shënim për (.+)$/,'Note for $1']
 ];
 function tr1(v){var t=v.trim();if(!t)return v;var o=DICT[t];if(o==null){for(var i=0;i<PAT.length;i++){if(PAT[i][0].test(t)){o=t.replace(PAT[i][0],PAT[i][1]);break}}}return o==null?v:v.replace(t,o)}
-function tr(root){if(!EN||!root)return;var w=document.createTreeWalker(root,4),n;while(n=w.nextNode()){var p=n.parentNode&&n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE')continue;var v=tr1(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
+var LATE=Date.now()<Date.parse('2027-01-05T01:00:00+01:00');
+function lateFix(root){if(!LATE||!root)return;var w=document.createTreeWalker(root,4),n;while(n=w.nextNode()){if(n.nodeValue.indexOf('24:00')>=0)n.nodeValue=n.nodeValue.replace(/24:00/g,'01:00')}}
+function tr(root){tr0(root);lateFix(root)}
+function tr0(root){if(!EN||!root)return;var w=document.createTreeWalker(root,4),n;while(n=w.nextNode()){var p=n.parentNode&&n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE')continue;var v=tr1(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
   root.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(function(e){['placeholder','aria-label','alt'].forEach(function(a){var v=e.getAttribute(a);if(v){var x=tr1(v);if(x!==v)e.setAttribute(a,x)}})})}
 
 var WA='38348733999', I='img/';
@@ -466,7 +469,7 @@ function add(key,name,size,price,kind){
 function unit(it){return it.price+it.extras.reduce(function(a,id){var e=EXTRAS.filter(function(x){return x[0]===id})[0];return a+(e?e[2]:0)},0)}
 
 // open status
-(function(){var h=new Date().getHours(),c=h>=9?'#1FA855':h>=7?'#F2A541':'#E5484D';$('dot').style.background=c;$('openTxt').textContent=h>=9?'Hapur tani · deri në 24:00':h>=7?'Kafeja hapur · picat nga 09:00':'Mbyllur · kafeja nga 07:00'})();
+(function(){var h=new Date().getHours(),o=h>=9||(LATE&&h<1),c=o?'#1FA855':h>=7?'#F2A541':'#E5484D';$('dot').style.background=c;$('openTxt').textContent=o?'Hapur tani · deri në 24:00':h>=7?'Kafeja hapur · picat nga 09:00':'Mbyllur · kafeja nga 07:00'})();
 
 function renderCombos(){
   var today=new Date().getDay()%COMBOS.length;
@@ -549,8 +552,8 @@ function saveSent(){sendOrder();var items=st.order.map(function(k){var it=st.car
 function pad(n){return ('0'+n).slice(-2)}
 function slots(){var now=new Date(),min=new Date(now.getTime()+45*60000),out=[];
   for(var d=0;d<2;d++){var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d);
-    for(var m=9*60;m<=23*60+45;m+=15){var t=new Date(day.getTime()+m*60000);if(t<min)continue;
-      var lbl=(d?'Nesër':'Sot')+' '+pad(t.getHours())+':'+pad(t.getMinutes());out.push(lbl)}}
+    for(var m=9*60;m<=(LATE?24*60+45:23*60+45);m+=15){var t=new Date(day.getTime()+m*60000);if(t<min)continue;
+      var dd=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);if(dd>1)continue;var lbl=(dd?'Nesër':'Sot')+' '+pad(t.getHours())+':'+pad(t.getMinutes());if(out.indexOf(lbl)<0)out.push(lbl)}}
   return out}
 function renderWhen(){var w=$('when'),L=slots(),cur=w.value;$('wNow').className=st.wl?'':'on';$('wLater').className=st.wl?'on':'';$('wNow').setAttribute('aria-checked',!st.wl);$('wLater').setAttribute('aria-checked',st.wl);w.style.display=st.wl?'':'none';
   if(st.wl){w.innerHTML=L.map(function(x){return '<option value="'+x+'"'+(x===cur?' selected':'')+'>'+x+'</option>'}).join('');if(cur&&L.indexOf(cur)<0)w.selectedIndex=0}}
@@ -681,6 +684,7 @@ document.addEventListener('input',function(e){if(e.target.id==='telefoni'){clear
 });
 var LL=$('langLink');if(EN){LL.textContent='SQ';LL.href='?lang=sq';LL.setAttribute('aria-label','Shqip')}else{LL.setAttribute('aria-label','English')}
 if(EN){document.documentElement.lang='en';tr(document.body);document.title='Proper Pizza Komoran – Order online'}
+lateFix(document.body);
 document.addEventListener('click',function(e){if(e.target.closest('#waSend')){saveSent();setTimeout(function(){OID=newOid();renderCart()},1500)}},true);
 (function(){var me=ls('pp-me');if(me){if(me.m)st.mode=me.m;if(me.p)st.pay=me.p;if(me.n)$('emri').value=me.n;if(me.t){$('telefoni').value=me.t;setTimeout(fetchVula,50)}if(me.a)$('adresa').value=me.a}})();
 renderAll();
